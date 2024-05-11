@@ -1,19 +1,24 @@
 package src;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.List;
-import java.util.Stack;
 
 public class Process {
     int processID;
     List<Integer> burstTime;
     List<Integer> ioTime;
-    Stack<ProcessModule> process;
+    Deque<ProcessModule> process;
+    int waitingTimes = 0;
+
+    int turnaroundTime = 0;
+    int respondTime = 0;
 
     public Process (int processID, List<Integer> burstTime, List<Integer> ioTime) {
         this.processID = processID;
         this.burstTime = burstTime;
         this.ioTime = ioTime;
-        process = new Stack<>();
+        process = new ArrayDeque<>();
 
         for (int i = ioTime.size(); i >= 0; i--) {
             ProcessModule burstModule = new ProcessModule(burstTime.get(i), true);
