@@ -6,6 +6,7 @@ public class ProcessModule {
     private final int processID;
     private final int processIndex;
     private int ioCompletionTime;
+    private int initiatedTime;
 
     public ProcessModule(Integer burst, boolean ioModule, Integer processID,int processIndex) {
         this.burstTime = burst;
@@ -48,11 +49,15 @@ public class ProcessModule {
         return processIndex;
     }
 
-    public void setIoCompletionTime(int ioCompletionTime) {
-        this.ioCompletionTime = ioCompletionTime;
+    public void setInitiatedTime(int initiatedTime) {
+        this.initiatedTime = initiatedTime;
     }
 
     public int getIoCompletionTime() {
-        return ioCompletionTime;
+        if (ioModule) {
+            return initiatedTime + burstTime;
+        }
+        return 0;
     }
+
 }
