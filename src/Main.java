@@ -1,6 +1,7 @@
 package src;
 
 import src.Algorithm.FCFS;
+import src.Algorithm.Statistics;
 
 import java.util.*;
 
@@ -19,6 +20,6 @@ public class Main {
 
         FCFS a = new FCFS(processes);
         a.algorithm();
-
+        a.getStatistic();
     }
 }
