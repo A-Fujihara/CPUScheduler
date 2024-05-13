@@ -18,9 +18,6 @@ public class Statistics {
     public void setTurnaroundTime(int turnaroundTime) {
         this.turnaroundTime = turnaroundTime;
     }
-    public void incrementWaitingTime() {
-        waitingTime++;
-    }
 
     public void setRespondTime(int respondTime) {
         if (this.respondTime == -1) {
@@ -43,11 +40,8 @@ public class Statistics {
     public void addTotalBurstTime(int totalBurstTime) {
         this.totalBurstTime += totalBurstTime;
     }
-    public String toString() {
-        System.out.println("P"+ processID);
-        System.out.println("waiting = "+ getWaitingTime());
-        System.out.println("tt: " + getTurnaroundTime());
-        System.out.println("res: " + getTurnaroundTime());
-        return null;
+    public int getProcessID() {
+        return processID;
     }
+
 }
