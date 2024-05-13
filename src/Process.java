@@ -1,28 +1,116 @@
 package src;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.List;
-import java.util.Stack;
+import java.util.Objects;
 
 public class Process {
-    int processID;
-    List<Integer> burstTime;
-    List<Integer> ioTime;
-    Stack<ProcessModule> process;
+    private final int processID;
+    private final int processIndex;
+    private final Deque<ProcessModule> process;
 
-    public Process (int processID, List<Integer> burstTime, List<Integer> ioTime) {
+    public Process (int processID, List<Integer> burstTime) {
         this.processID = processID;
-        this.burstTime = burstTime;
-        this.ioTime = ioTime;
-        process = new Stack<>();
+        this.processIndex = processID - 1;
+        process = new ArrayDeque<>();
 
-        for (int i = ioTime.size(); i >= 0; i--) {
-            ProcessModule burstModule = new ProcessModule(burstTime.get(i), true);
-            process.push(burstModule);
-            if (i != 0) {
-                ProcessModule ioModule = new ProcessModule(ioTime.get(i-1), false);
-                process.push(ioModule);
+        for (int i = 0; i < burstTime.size(); i++) {
+            ProcessModule burstModule;
+            if (i % 2 == 0) {
+                burstModule = new ProcessModule(burstTime.get(i), processID, processIndex, false);
+            } else {
+                burstModule = new ProcessModule(burstTime.get(i), processID, processIndex, true);
             }
+            process.offer(burstModule);
         }
     }
+
+    public int getProcessID() {
+        return processID;
+    }
+    public int getProcessIndex() {
+        return processIndex;
+    }
+    public ProcessModule addModule() {
+        return process.poll();
+    }
+    public boolean emptyModule() {
+        return !process.iterator().hasNext();
+    }
+    public boolean isIoModule() {
+        return Objects.requireNonNull(process.peek()).ioModule();
+    }
+    public boolean isEmptyProcessModule() {
+        return !process.iterator().hasNext();
+    }
+
+    public ProcessModule peekModule() {
+        return process.peek();
+    }
+
+    public Integer checkBurstTimeModule() {
+        return Objects.requireNonNull(process.peek()).getBurstTime();
+    }
+
+//    public void executeBurst() {
+//        ProcessModule currentModule = process.peek();
+//        assert currentModule != null;
+//        if (!currentModule.ioModule()) {
+//            currentModule = process.poll();
+//            assert currentModule != null;
+//            while (currentModule.getBurstTime() != 0) {
+//                currentModule.processBurst();
+//            }
+//        }
+//    }
+//
+//    public void executeBurst(int timeQ) {
+//        ProcessModule currentModule = process.peek();
+//        assert currentModule != null;
+//        if (!currentModule.ioModule() && currentModule.getBurstTime() - timeQ >= 0) {
+//            currentModule = process.poll();
+//            assert currentModule != null;
+//            while (timeQ != 0) {
+//                timeQ--;
+//
+//                currentModule.processBurst();
+//            }
+//        } else {
+//            System.out.println("error: negative burst");
+//        }
+//    }
+//
+//    public void executeIO() {
+//        ProcessModule currentModule = process.peek();
+//        assert currentModule != null;
+//        if (currentModule.ioModule()) {
+//            currentModule = process.poll();
+//            assert currentModule != null;
+//            while (currentModule.getBurstTime() != 0) {
+//                currentModule.processBurst();
+//            }
+//        }
+//    }
+//
+//    public void executeIO(int timeQ) {
+//        ProcessModule currentModule = process.peek();
+//        assert currentModule != null;
+//        if (currentModule.ioModule() && currentModule.getBurstTime() - timeQ >= 0) {
+//            currentModule = process.poll();
+//            assert currentModule != null;
+//            while (timeQ != 0) {
+//                timeQ--;
+//                currentModule.processBurst();
+
+//            }
+
+//        } else {
+
+//            System.out.println("error: negative io burst");
+
+//        }
+
+//    }
 
 }
