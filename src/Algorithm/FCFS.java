@@ -40,13 +40,13 @@ public class FCFS {
             printProcess();
 
             for (ProcessModule current : readyQ) {
-                while (current.canBurst()) {
+                while (current.notZero()) {
                     stats.get(current.getProcessIndex()).setRespondTime(currentTime);
                     checkEmptyProcess();
                     removeProcessFromIoQ();
                     currentTime += current.processBurst();
                 }
-                if (!current.canBurst()) {
+                if (!current.notZero()) {
                     readyQ.remove(current);
                     addProcessToQueue();
                 }

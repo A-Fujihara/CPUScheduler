@@ -34,7 +34,7 @@ public class ProcessModule {
         }
         return 0;
     }
-    public boolean canBurst() {
+    public boolean notZero() {
         return burstTime != 0;
     }
     public int processBurst() {
