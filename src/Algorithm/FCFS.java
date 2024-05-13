@@ -10,6 +10,8 @@ public class FCFS {
     Queue<ProcessModule> ioQ = new ArrayDeque<>();
     Queue<Process> processes = new ArrayDeque<>();
     List<Statistics> stats = new ArrayList<>();
+    Queue<String> completedProcesses = new ArrayDeque<>();
+
     int currentTime = 0;
 
     public FCFS(List<Process> processes) {
@@ -17,15 +19,13 @@ public class FCFS {
             this.processes.add(process);
             this.stats.add(new Statistics(process.getProcessID()));
         }
-
     }
-
-
 
     public void algorithm() {
         while (!this.processes.isEmpty()) {
             checkEmptyProcess();
             addProcessToQueue();
+            printProcess();
             removeProcessFromIoQ();
 
             for (ProcessModule current : readyQ) {
@@ -75,31 +75,6 @@ public class FCFS {
         }
     }
 
-    private void printReadyQ() {
-        if (readyQ.isEmpty()) {
-            System.out.println("Ready Queue is empty");
-
-        } else {
-            System.out.println("Ready Queue:");
-            for (ProcessModule current : readyQ) {
-                System.out.println("P" + current.getProcessID());
-                System.out.println(current.getBurstTime());
-            }
-        }
-    }
-
-    private void printIoQ() {
-        if (ioQ.isEmpty()) {
-            System.out.println("IO Queue is empty");
-        } else {
-            System.out.println("IO Queue:");
-            for (ProcessModule current : ioQ) {
-                System.out.println("P" + current.getProcessID());
-                System.out.println(current.getBurstTime());
-            }
-        }
-    }
-
 
     private boolean isInIoQueue(int processID) {
         if (ioQ.isEmpty()) {
@@ -128,13 +103,55 @@ public class FCFS {
             Process current = iterator.next();
             if (current.emptyModule()) {
                 stats.get(current.getProcessIndex()).setTurnaroundTime(currentTime);
-                System.out.println(current.getProcessID());
-                System.out.println(currentTime);
+                completedProcesses.add("P" + current.getProcessID());
                 iterator.remove();
-                System.out.println(processes);
             }
         }
     }
 
+
+
+    private void printProcess() {
+        if (readyQ.isEmpty()) {
+            System.out.println("Current Time: "+ currentTime);
+            System.out.println("Next process on the CPU: [idle]");
+            System.out.println("..................................................");
+            System.out.println("List of processes in the ready queue: ");
+            System.out.println("Process\tBurst");
+            System.out.println("\t[empty]");
+            System.out.println("..................................................");
+
+        } else {
+            Queue<ProcessModule> print = new ArrayDeque<>(readyQ);
+            System.out.println("Current Time: " + currentTime);
+            System.out.println("Next process on the CPU: P" + Objects.requireNonNull(print.poll()).getProcessID());
+            System.out.println("..................................................");
+            System.out.println("List of processes in the ready queue: ");
+            System.out.println("Process\tBurst");
+            for (ProcessModule current : print) {
+                System.out.print("P" + current.getProcessID());
+                System.out.println("\t\t" + current.getBurstTime());
+            }
+            System.out.println("..................................................");
+        }
+        if (ioQ.isEmpty()) {
+            System.out.println("List of processes in I/O: ");
+            System.out.println("Process\tBurst");
+            System.out.println("\t[empty]");
+            System.out.println("..................................................");
+        } else {
+            System.out.println("List of processes in I/O: ");
+            System.out.println("Process\tBurst");
+            for (ProcessModule current : ioQ) {
+                System.out.print("P" + current.getProcessID());
+                System.out.println("\t\t" + current.getBurstTime());
+            }
+            System.out.println("..................................................");
+        }
+        if (!completedProcesses.isEmpty()) {
+            System.out.println("Completed: " + Arrays.toString(completedProcesses.toArray()));
+            System.out.println("::::::::::::::::::::::::::::::::::::::::::::::::::");
+        }
+    }
 
 }
