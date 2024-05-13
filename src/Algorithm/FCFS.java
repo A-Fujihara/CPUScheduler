@@ -3,7 +3,13 @@ package src.Algorithm;
 import src.Process;
 import src.ProcessModule;
 
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Objects;
+import java.util.Queue;
 
 public class FCFS {
     Queue<ProcessModule> readyQ = new ArrayDeque<>();
@@ -23,20 +29,39 @@ public class FCFS {
 
     public void algorithm() {
         while (!this.processes.isEmpty()) {
-            checkEmptyProcess();
+
             addProcessToQueue();
-            printProcess();
+            checkEmptyProcess();
             removeProcessFromIoQ();
+            printProcess();
 
             for (ProcessModule current : readyQ) {
                 while (current.canBurst()) {
                     stats.get(current.getProcessIndex()).setRespondTime(currentTime);
-                    currentTime += current.processBurst();
+                    checkEmptyProcess();
                     removeProcessFromIoQ();
+                    currentTime += current.processBurst();
                 }
                 if (!current.canBurst()) {
                     readyQ.remove(current);
                     addProcessToQueue();
+                }
+            }
+        }
+    }
+
+    private void addProcessToQueue() {
+        for (Process process : processes) {
+            if (!process.isEmptyProcessModule()) {
+                if (!isInIoQueue(process.getProcessID()) && !process.isIoModule()) {
+                    ProcessModule current = process.addModule();
+                    stats.get(current.getProcessIndex()).addTotalBurstTime(current.getBurstTime());
+                    readyQ.add(current);
+                } else if (!isInReadyQ(process.getProcessID()) && process.isIoModule()) {
+                    ProcessModule current = process.addModule();
+                    stats.get(current.getProcessIndex()).addTotalBurstTime(current.getBurstTime());
+                    current.setInitiatedTime(currentTime);
+                    ioQ.add(current);
                 }
             }
         }
@@ -52,29 +77,40 @@ public class FCFS {
                     addProcessToQueue();
                 }
             }
-        }
-        if (readyQ.isEmpty() && !processes.isEmpty()) {
-            currentTime++;
-        }
-    }
-
-    private void addProcessToQueue() {
-        for (Process process : processes) {
-            if (!process.isEmptyProcessModule()) {
-                if (!isInIoQueue(process.getProcessID()) && !process.isIoModule()) {
-                    ProcessModule current = process.addModule();
-                    stats.get(current.getProcessIndex()).addTotalBurstTime(current.getBurstTime());
-                    readyQ.add(current);
-                } else if (!isInReadyQ(process.getProcessID()) && process.isIoModule()) {
-                    ProcessModule current = process.addModule();
-                    stats.get(current.getProcessIndex()).addTotalBurstTime(current.getBurstTime());
-                    current.setIoCompletionTime(currentTime + current.getBurstTime());
-                    ioQ.add(current);
-                }
+            if (readyQ.isEmpty()) {
+                currentTime = idleTime();
             }
         }
     }
 
+    private void checkEmptyProcess() {
+        Iterator<Process> iterator = processes.iterator();
+        while (iterator.hasNext()) {
+            Process current = iterator.next();
+            List<Integer> processInReadyQ = new ArrayList<>();
+            for (ProcessModule inQ : readyQ) {
+                processInReadyQ.add(inQ.getProcessID());
+            }
+            if (current.emptyModule() && !processInReadyQ.contains(current.getProcessID())) {
+                stats.get(current.getProcessIndex()).setTurnaroundTime(currentTime);
+                completedProcesses.add("P" + current.getProcessID());
+                System.out.println(currentTime + "P" + current.getProcessID());
+                iterator.remove();
+            }
+        }
+    }
+
+    private int idleTime() {
+        int idle = ioQ.peek().getIoCompletionTime();
+        if (readyQ.isEmpty()) {
+            for (ProcessModule current : ioQ) {
+                if (idle > current.getIoCompletionTime()) {
+                    idle = current.getIoCompletionTime();
+                }
+            }
+        }
+        return idle;
+    }
 
     private boolean isInIoQueue(int processID) {
         if (ioQ.isEmpty()) {
@@ -96,19 +132,10 @@ public class FCFS {
         }
         return false;
     }
-
-    private void checkEmptyProcess() {
-        Iterator<Process> iterator = processes.iterator();
-        while (iterator.hasNext()) {
-            Process current = iterator.next();
-            if (current.emptyModule()) {
-                stats.get(current.getProcessIndex()).setTurnaroundTime(currentTime);
-                completedProcesses.add("P" + current.getProcessID());
-                iterator.remove();
-            }
-        }
-    }
-
+//
+//    public List<Statistics> getStat() {
+//        return this.stats;
+//    }
 
 
     private void printProcess() {
@@ -151,6 +178,18 @@ public class FCFS {
         if (!completedProcesses.isEmpty()) {
             System.out.println("Completed: " + Arrays.toString(completedProcesses.toArray()));
             System.out.println("::::::::::::::::::::::::::::::::::::::::::::::::::");
+        }
+    }
+
+    public void getStatistic() {
+        System.out.print("Waiting Times \t");
+        for (Statistics current : stats) {
+            System.out.print("P"+current.getProcessID() + " ");
+        }
+        System.out.println();
+        System.out.print("\t\t\t\t");
+        for (Statistics current : stats) {
+            System.out.print(current.turnaroundTime + " ");
         }
     }
 
