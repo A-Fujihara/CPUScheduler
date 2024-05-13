@@ -3,15 +3,21 @@ package src.Algorithm;
 import src.Process;
 import src.ProcessModule;
 
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Objects;
+import java.util.Queue;
 
-public class FCFS {
-    Queue<ProcessModule> readyQ;
-    Queue<ProcessModule> ioQ;
-    Queue<Process> processes;
-    ArrayList<String> completedProcesses;
-    List<Statistics> stats;
-    int currentTime;
+public class FCFS implements Algorithm {
+    private Queue<ProcessModule> readyQ;
+    private Queue<ProcessModule> ioQ;
+    private Queue<Process> processes;
+    private ArrayList<String> completedProcesses;
+    private List<Statistics> stats;
+    private int currentTime;
 
     public FCFS(List<Process> processes) {
         this.readyQ = new ArrayDeque<>();
@@ -54,7 +60,7 @@ public class FCFS {
         }
     }
 
-    private void addProcessToQueue() {
+    public void addProcessToQueue() {
         for (Process process : processes) {
             if (!process.isEmptyProcessModule()) {
                 if (!isInIoQueue(process.getProcessID()) && !process.isIoModule()) {
@@ -71,7 +77,7 @@ public class FCFS {
         }
     }
 
-    private void removeProcessFromIoQ() {
+    public void removeProcessFromIoQ() {
         if (!ioQ.isEmpty()) {
             Iterator<ProcessModule> ioIterator = ioQ.iterator();
             while (ioIterator.hasNext()) {
@@ -87,7 +93,7 @@ public class FCFS {
         }
     }
 
-    private void checkEmptyProcess() {
+    public void checkEmptyProcess() {
         Iterator<Process> iterator = processes.iterator();
         while (iterator.hasNext()) {
             Process current = iterator.next();
@@ -103,8 +109,8 @@ public class FCFS {
         }
     }
 
-    private int idleTime() {
-        int idle = ioQ.peek().getIoCompletionTime();
+    public int idleTime() {
+        int idle = Objects.requireNonNull(ioQ.peek()).getIoCompletionTime();
         if (readyQ.isEmpty()) {
             for (ProcessModule current : ioQ) {
                 if (idle > current.getIoCompletionTime()) {
@@ -115,7 +121,7 @@ public class FCFS {
         return idle;
     }
 
-    private boolean isInIoQueue(int processID) {
+    public boolean isInIoQueue(int processID) {
         if (ioQ.isEmpty()) {
             return false;
         }
@@ -127,7 +133,7 @@ public class FCFS {
         return false;
     }
 
-    private boolean isInReadyQ(int processID) {
+    public boolean isInReadyQ(int processID) {
         for (ProcessModule current : readyQ) {
             if (current.getProcessID() == processID) {
                 return true;
@@ -136,7 +142,7 @@ public class FCFS {
         return false;
     }
 
-    private void printProcess() {
+    void printProcess() {
         if (readyQ.isEmpty()) {
             System.out.println("Current Time: " + currentTime);
             System.out.println("Next process on the CPU: [idle]");
@@ -192,7 +198,7 @@ public class FCFS {
         System.out.println();
         System.out.print("\t\t\t\t\t");
         for (Statistics current : stats) {
-            System.out.print(current.getWaitingTime() + " ");
+            System.out.print(current.getWaitingTime() + "\t");
             wait += current.getWaitingTime();
             totalProcess++;
         }
@@ -225,5 +231,4 @@ public class FCFS {
         System.out.println();
         System.out.println("Average Wait: \t\t" + respond / totalProcess);
     }
-
 }
