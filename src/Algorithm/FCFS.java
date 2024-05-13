@@ -27,6 +27,7 @@ public class FCFS {
             checkEmptyProcess();
             addProcessToQueue();
             removeProcessFromIoQ();
+
             for (ProcessModule current : readyQ) {
                 while (current.canBurst()) {
                     stats.get(current.getProcessIndex()).setRespondTime(currentTime);
@@ -48,6 +49,7 @@ public class FCFS {
                 ProcessModule currentIO = ioIterator.next();
                 if (currentTime == currentIO.getIoCompletionTime()) {
                     ioIterator.remove();
+                    addProcessToQueue();
                 }
             }
         }
@@ -61,13 +63,13 @@ public class FCFS {
             if (!process.isEmptyProcessModule()) {
                 if (!isInIoQueue(process.getProcessID()) && !process.isIoModule()) {
                     ProcessModule current = process.addModule();
-                    readyQ.add(current);
                     stats.get(current.getProcessIndex()).addTotalBurstTime(current.getBurstTime());
+                    readyQ.add(current);
                 } else if (!isInReadyQ(process.getProcessID()) && process.isIoModule()) {
                     ProcessModule current = process.addModule();
-                    ioQ.add(current);
                     stats.get(current.getProcessIndex()).addTotalBurstTime(current.getBurstTime());
                     current.setIoCompletionTime(currentTime + current.getBurstTime());
+                    ioQ.add(current);
                 }
             }
         }
