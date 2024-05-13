@@ -187,45 +187,45 @@ public class FCFS {
         double respond = 0;
         int totalProcess = 0;
 
-        System.out.print("Waiting Times \t");
+        System.out.print("Waiting Times \t\t");
         for (Statistics current : stats) {
-            System.out.print("P"+current.getProcessID() + " ");
+            System.out.print("P"+current.getProcessID() + "\t");
         }
         System.out.println();
-        System.out.print("\t\t\t\t");
+        System.out.print("\t\t\t\t\t");
         for (Statistics current : stats) {
             System.out.print(current.getWaitingTime() + " ");
             wait += current.getWaitingTime();
             totalProcess++;
         }
         System.out.println();
-        System.out.println("Average Wait: " + wait / totalProcess);
+        System.out.println("Average Wait: \t\t" + wait / totalProcess);
 
         System.out.print("Turnaround Times \t");
         for (Statistics current : stats) {
-            System.out.print("P"+current.getProcessID() + " ");
+            System.out.print("P"+current.getProcessID() + "\t");
         }
         System.out.println();
-        System.out.print("\t\t\t\t");
+        System.out.print("\t\t\t\t\t");
         for (Statistics current : stats) {
-            System.out.print(current.getTurnaroundTime() + " ");
+            System.out.print(current.getTurnaroundTime() + "\t");
             turnaround += current.getTurnaroundTime();
         }
         System.out.println();
-        System.out.println("Average Wait: " + turnaround / totalProcess);
+        System.out.println("Average Wait: \t\t" + turnaround / totalProcess);
 
-        System.out.print("Response Times \t");
+        System.out.print("Response Times \t\t");
         for (Statistics current : stats) {
-            System.out.print("P"+current.getProcessID() + " ");
+            System.out.print("P"+current.getProcessID() + "\t");
         }
         System.out.println();
-        System.out.print("\t\t\t\t");
+        System.out.print("\t\t\t\t\t");
         for (Statistics current : stats) {
-            System.out.print(current.getRespondTime() + " ");
+            System.out.print(current.getRespondTime() + "\t");
             respond += current.getRespondTime();
         }
         System.out.println();
-        System.out.println("Average Wait: " + respond / totalProcess);
+        System.out.println("Average Wait: \t\t" + respond / totalProcess);
     }
 
 }
