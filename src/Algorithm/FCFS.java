@@ -182,6 +182,11 @@ public class FCFS {
     }
 
     public void getStatistic() {
+        double wait = 0;
+        double turnaround = 0;
+        double respond = 0;
+        int totalProcess = 0;
+
         System.out.print("Waiting Times \t");
         for (Statistics current : stats) {
             System.out.print("P"+current.getProcessID() + " ");
@@ -189,8 +194,38 @@ public class FCFS {
         System.out.println();
         System.out.print("\t\t\t\t");
         for (Statistics current : stats) {
-            System.out.print(current.turnaroundTime + " ");
+            System.out.print(current.getWaitingTime() + " ");
+            wait += current.getWaitingTime();
+            totalProcess++;
         }
+        System.out.println();
+        System.out.println("Average Wait: " + wait / totalProcess);
+
+        System.out.print("Turnaround Times \t");
+        for (Statistics current : stats) {
+            System.out.print("P"+current.getProcessID() + " ");
+        }
+        System.out.println();
+        System.out.print("\t\t\t\t");
+        for (Statistics current : stats) {
+            System.out.print(current.getTurnaroundTime() + " ");
+            turnaround += current.getTurnaroundTime();
+        }
+        System.out.println();
+        System.out.println("Average Wait: " + turnaround / totalProcess);
+
+        System.out.print("Response Times \t");
+        for (Statistics current : stats) {
+            System.out.print("P"+current.getProcessID() + " ");
+        }
+        System.out.println();
+        System.out.print("\t\t\t\t");
+        for (Statistics current : stats) {
+            System.out.print(current.getRespondTime() + " ");
+            respond += current.getRespondTime();
+        }
+        System.out.println();
+        System.out.println("Average Wait: " + respond / totalProcess);
     }
 
 }
