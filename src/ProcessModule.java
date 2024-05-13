@@ -7,7 +7,7 @@ public class ProcessModule {
     private final int processIndex;
     private int initiatedTime;
 
-    public ProcessModule(Integer burst, boolean ioModule, Integer processID,int processIndex) {
+    public ProcessModule(Integer burst, Integer processID,int processIndex, boolean ioModule) {
         this.burstTime = burst;
         this.ioModule = ioModule;
         this.processID = processID;

@@ -18,9 +18,9 @@ public class Process {
         for (int i = 0; i < burstTime.size(); i++) {
             ProcessModule burstModule;
             if (i % 2 == 0) {
-                burstModule = new ProcessModule(burstTime.get(i), false, processID, processIndex);
+                burstModule = new ProcessModule(burstTime.get(i), processID, processIndex, false);
             } else {
-                burstModule = new ProcessModule(burstTime.get(i), true, processID, processIndex);
+                burstModule = new ProcessModule(burstTime.get(i), processID, processIndex, true);
             }
             process.offer(burstModule);
         }
@@ -41,7 +41,7 @@ public class Process {
     public boolean isIoModule() {
         return Objects.requireNonNull(process.peek()).ioModule();
     }
-    public Boolean isEmptyProcessModule() {
+    public boolean isEmptyProcessModule() {
         return !process.iterator().hasNext();
     }
 
