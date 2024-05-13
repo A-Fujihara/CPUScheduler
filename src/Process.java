@@ -10,7 +10,6 @@ public class Process {
     private final int processIndex;
     private final Deque<ProcessModule> process;
 
-
     public Process (int processID, List<Integer> burstTime) {
         this.processID = processID;
         this.processIndex = processID - 1;
@@ -25,6 +24,33 @@ public class Process {
             }
             process.offer(burstModule);
         }
+    }
+
+    public int getProcessID() {
+        return processID;
+    }
+    public int getProcessIndex() {
+        return processIndex;
+    }
+    public ProcessModule addModule() {
+        return process.poll();
+    }
+    public boolean emptyModule() {
+        return !process.iterator().hasNext();
+    }
+    public boolean isIoModule() {
+        return Objects.requireNonNull(process.peek()).ioModule();
+    }
+    public Boolean isEmptyProcessModule() {
+        return !process.iterator().hasNext();
+    }
+
+    public ProcessModule peekModule() {
+        return process.peek();
+    }
+
+    public Integer checkBurstTimeModule() {
+        return Objects.requireNonNull(process.peek()).getBurstTime();
     }
 
 //    public void executeBurst() {
@@ -76,42 +102,15 @@ public class Process {
 //            while (timeQ != 0) {
 //                timeQ--;
 //                currentModule.processBurst();
+
 //            }
+
 //        } else {
+
 //            System.out.println("error: negative io burst");
+
 //        }
+
 //    }
 
-
-    public ProcessModule addModule() {
-        return process.poll();
-    }
-    public boolean emptyModule() {
-        return !process.iterator().hasNext();
-    }
-
-    public ProcessModule peekModule() {
-        return process.peek();
-    }
-
-    public Integer checkBurstTimeModule() {
-        return Objects.requireNonNull(process.peek()).getBurstTime();
-    }
-
-    public boolean isIoModule() {
-        return Objects.requireNonNull(process.peek()).ioModule();
-    }
-
-    public Boolean isEmptyProcessModule() {
-        return !process.iterator().hasNext();
-    }
-
-
-    public int getProcessID() {
-        return processID;
-    }
-
-    public int getProcessIndex() {
-        return processIndex;
-    }
 }

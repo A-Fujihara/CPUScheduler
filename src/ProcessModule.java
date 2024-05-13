@@ -5,7 +5,6 @@ public class ProcessModule {
     private final boolean ioModule;
     private final int processID;
     private final int processIndex;
-    private int ioCompletionTime;
     private int initiatedTime;
 
     public ProcessModule(Integer burst, boolean ioModule, Integer processID,int processIndex) {
@@ -20,14 +19,21 @@ public class ProcessModule {
     public boolean ioModule() {
         return ioModule;
     }
-    public void setBurstTime(Integer burstTime) {
-        if (burstTime >= 0) {
-            this.burstTime = burstTime;
-        } else {
-            System.out.println("error: negative burst");
-        }
+    public Integer getProcessID() {
+        return processID;
     }
-
+    public int getProcessIndex() {
+        return processIndex;
+    }
+    public void setInitiatedTime(int initiatedTime) {
+        this.initiatedTime = initiatedTime;
+    }
+    public int getIoCompletionTime() {
+        if (ioModule) {
+            return initiatedTime + burstTime;
+        }
+        return 0;
+    }
     public boolean canBurst() {
         return burstTime != 0;
     }
@@ -40,24 +46,16 @@ public class ProcessModule {
             return 0;
         }
     }
+//    public void setBurstTime(Integer burstTime) {
+//        if (burstTime >= 0) {
+//            this.burstTime = burstTime;
 
-    public Integer getProcessID() {
-        return processID;
-    }
+//        } else {
 
-    public int getProcessIndex() {
-        return processIndex;
-    }
+//            System.out.println("error: negative burst");
 
-    public void setInitiatedTime(int initiatedTime) {
-        this.initiatedTime = initiatedTime;
-    }
+//        }
 
-    public int getIoCompletionTime() {
-        if (ioModule) {
-            return initiatedTime + burstTime;
-        }
-        return 0;
-    }
+//    }
 
 }
