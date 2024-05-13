@@ -3,24 +3,24 @@ package src.Algorithm;
 import src.Process;
 import src.ProcessModule;
 
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Objects;
-import java.util.Queue;
+import java.util.*;
 
 public class FCFS {
-    Queue<ProcessModule> readyQ = new ArrayDeque<>();
-    Queue<ProcessModule> ioQ = new ArrayDeque<>();
-    Queue<Process> processes = new ArrayDeque<>();
-    List<Statistics> stats = new ArrayList<>();
-    Queue<String> completedProcesses = new ArrayDeque<>();
-
-    int currentTime = 0;
+    Queue<ProcessModule> readyQ;
+    Queue<ProcessModule> ioQ;
+    Queue<Process> processes;
+    ArrayList<String> completedProcesses;
+    List<Statistics> stats;
+    int currentTime;
 
     public FCFS(List<Process> processes) {
+        this.readyQ = new ArrayDeque<>();
+        this.ioQ = new ArrayDeque<>();
+        this.processes = new ArrayDeque<>();
+        this.completedProcesses = new ArrayList<>();
+        this.stats = new ArrayList<>();
+        currentTime = 0;
+
         for (Process process : processes) {
             this.processes.add(process);
             this.stats.add(new Statistics(process.getProcessID()));
@@ -28,6 +28,10 @@ public class FCFS {
     }
 
     public void algorithm() {
+        if (processes.isEmpty()) {
+            System.out.println("No processes to schedule.");
+            return;
+        }
         while (!this.processes.isEmpty()) {
 
             addProcessToQueue();
@@ -94,7 +98,6 @@ public class FCFS {
             if (current.emptyModule() && !processInReadyQ.contains(current.getProcessID())) {
                 stats.get(current.getProcessIndex()).setTurnaroundTime(currentTime);
                 completedProcesses.add("P" + current.getProcessID());
-                System.out.println(currentTime + "P" + current.getProcessID());
                 iterator.remove();
             }
         }
@@ -132,15 +135,10 @@ public class FCFS {
         }
         return false;
     }
-//
-//    public List<Statistics> getStat() {
-//        return this.stats;
-//    }
-
 
     private void printProcess() {
         if (readyQ.isEmpty()) {
-            System.out.println("Current Time: "+ currentTime);
+            System.out.println("Current Time: " + currentTime);
             System.out.println("Next process on the CPU: [idle]");
             System.out.println("..................................................");
             System.out.println("List of processes in the ready queue: ");
@@ -189,7 +187,7 @@ public class FCFS {
 
         System.out.print("Waiting Times \t\t");
         for (Statistics current : stats) {
-            System.out.print("P"+current.getProcessID() + "\t");
+            System.out.print("P" + current.getProcessID() + "\t");
         }
         System.out.println();
         System.out.print("\t\t\t\t\t");
@@ -203,7 +201,7 @@ public class FCFS {
 
         System.out.print("Turnaround Times \t");
         for (Statistics current : stats) {
-            System.out.print("P"+current.getProcessID() + "\t");
+            System.out.print("P" + current.getProcessID() + "\t");
         }
         System.out.println();
         System.out.print("\t\t\t\t\t");
@@ -216,7 +214,7 @@ public class FCFS {
 
         System.out.print("Response Times \t\t");
         for (Statistics current : stats) {
-            System.out.print("P"+current.getProcessID() + "\t");
+            System.out.print("P" + current.getProcessID() + "\t");
         }
         System.out.println();
         System.out.print("\t\t\t\t\t");
