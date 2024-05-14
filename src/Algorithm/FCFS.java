@@ -81,10 +81,10 @@ public class FCFS implements Algorithm {
         }
     }
 
-    public void processIoQ(int time) {
+    public void processIoQ(int burst) {
         if (!ioQ.isEmpty()) {
             for (ProcessModule io : ioQ) {
-                io.ioTimeProcess(time);
+                io.ioTimeProcess(burst);
             }
         }
     }
