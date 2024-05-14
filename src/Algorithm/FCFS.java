@@ -42,15 +42,19 @@ public class FCFS implements Algorithm {
 
             addProcessToQueue();
             checkEmptyProcess();
+            if (readyQ.isEmpty()) {
+                printProcess();
+            }
             removeProcessFromIoQ();
-            printProcess();
 
             for (ProcessModule current : readyQ) {
+                printProcess();
                 while (current.notZero()) {
                     stats.get(current.getProcessIndex()).setRespondTime(currentTime);
                     checkEmptyProcess();
                     removeProcessFromIoQ();
                     currentTime += current.processBurst();
+                    processIoQ(1);
                 }
                 if (!current.notZero()) {
                     readyQ.remove(current);
@@ -77,6 +81,14 @@ public class FCFS implements Algorithm {
         }
     }
 
+    public void processIoQ(int time) {
+        if (!ioQ.isEmpty()) {
+            for (ProcessModule io : ioQ) {
+                io.ioTimeProcess(time);
+            }
+        }
+    }
+
     public void removeProcessFromIoQ() {
         if (!ioQ.isEmpty()) {
             Iterator<ProcessModule> ioIterator = ioQ.iterator();
@@ -88,7 +100,10 @@ public class FCFS implements Algorithm {
                 }
             }
             if (readyQ.isEmpty()) {
+                int io = currentTime;
                 currentTime = idleTime();
+                processIoQ(currentTime - io);
+                removeProcessFromIoQ();
             }
         }
     }
@@ -175,7 +190,7 @@ public class FCFS implements Algorithm {
             System.out.println("Process\tBurst");
             for (ProcessModule current : ioQ) {
                 System.out.print("P" + current.getProcessID());
-                System.out.println("\t\t" + current.getBurstTime());
+                System.out.println("\t\t" + current.getIoTime());
             }
             System.out.println("..................................................");
         }
