@@ -15,6 +15,8 @@ public interface Algorithm {
 
     void addProcessToQueue();
 
+    void processIoQ(int burst);
+
     void removeProcessFromIoQ();
 
     void checkEmptyProcess();
