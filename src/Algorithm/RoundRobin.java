@@ -41,24 +41,22 @@ public class RoundRobin implements Algorithm {
 
 
             for (ProcessModule current : readyQ) {
+                printProcess();
+                checkEmptyProcess();
                 if (current.getBurstTime() > quantum) {
-                    printProcess();
                     for (int q = quantum; q > 0; q--) {
                         stats.get(current.getProcessIndex()).setRespondTime(currentTime);
-                        checkEmptyProcess();
-                        removeProcessFromIoQ();
                         currentTime += current.processBurst();
                         processIoQ(1);
+                        removeProcessFromIoQ();
                     }
                     readyQ.add(readyQ.poll());
                 } else if (current.getBurstTime() <= quantum) {
-                    printProcess();
                     while (current.notZero()) {
                         stats.get(current.getProcessIndex()).setRespondTime(currentTime);
-                        checkEmptyProcess();
-                        removeProcessFromIoQ();
                         currentTime += current.processBurst();
                         processIoQ(1);
+                        removeProcessFromIoQ();
                     }
                     if (!current.notZero()) {
                         readyQ.remove(current);
@@ -107,6 +105,7 @@ public class RoundRobin implements Algorithm {
                     addProcessToQueue();
                 }
             }
+
             if (readyQ.isEmpty()) {
                 int io = currentTime;
                 currentTime = idleTime();
@@ -168,6 +167,7 @@ public class RoundRobin implements Algorithm {
         }
         return false;
     }
+
     private void printProcess() {
         if (readyQ.isEmpty()) {
             System.out.println("Current Time: " + currentTime);
@@ -201,7 +201,7 @@ public class RoundRobin implements Algorithm {
             System.out.println("Process\tBurst");
             for (ProcessModule current : ioQ) {
                 System.out.print("P" + current.getProcessID());
-                System.out.println("\t\t" + current.getBurstTime());
+                System.out.println("\t\t" + current.getIoTime());
             }
             System.out.println("..................................................");
         }
@@ -210,6 +210,7 @@ public class RoundRobin implements Algorithm {
             System.out.println("::::::::::::::::::::::::::::::::::::::::::::::::::");
         }
     }
+
     public void getStatistic() {
         double wait = 0;
         double turnaround = 0;

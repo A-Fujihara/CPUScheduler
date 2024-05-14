@@ -42,19 +42,19 @@ public class FCFS implements Algorithm {
 
             addProcessToQueue();
             checkEmptyProcess();
+            removeProcessFromIoQ();
             if (readyQ.isEmpty()) {
                 printProcess();
             }
-            removeProcessFromIoQ();
 
             for (ProcessModule current : readyQ) {
                 printProcess();
+                checkEmptyProcess();
                 while (current.notZero()) {
                     stats.get(current.getProcessIndex()).setRespondTime(currentTime);
-                    checkEmptyProcess();
-                    removeProcessFromIoQ();
                     currentTime += current.processBurst();
                     processIoQ(1);
+                    removeProcessFromIoQ();
                 }
                 if (!current.notZero()) {
                     readyQ.remove(current);
