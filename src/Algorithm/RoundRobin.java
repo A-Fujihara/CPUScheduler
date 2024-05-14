@@ -6,13 +6,13 @@ import src.ProcessModule;
 import java.util.*;
 
 public class RoundRobin implements Algorithm {
-    private Queue<ProcessModule> readyQ;
-    private Queue<ProcessModule> ioQ;
-    private Queue<Process> processes;
-    private ArrayList<String> completedProcesses;
-    private List<Statistics> stats;
+    private final Queue<ProcessModule> readyQ;
+    private final Queue<ProcessModule> ioQ;
+    private final Queue<Process> processes;
+    private final ArrayList<String> completedProcesses;
+    private final List<Statistics> stats;
     private int currentTime;
-    private int quantum;
+    private final int quantum;
 
     public RoundRobin(List<Process> processes, int quantum) {
         this.readyQ = new ArrayDeque<>();
@@ -34,32 +34,36 @@ public class RoundRobin implements Algorithm {
         while (!this.processes.isEmpty()) {
             addProcessToQueue();
             checkEmptyProcess();
+            if (readyQ.isEmpty()) {
+                printProcess();
+            }
             removeProcessFromIoQ();
-            printProcess();
 
 
             for (ProcessModule current : readyQ) {
                 if (current.getBurstTime() > quantum) {
+                    printProcess();
                     for (int q = quantum; q > 0; q--) {
                         stats.get(current.getProcessIndex()).setRespondTime(currentTime);
                         checkEmptyProcess();
                         removeProcessFromIoQ();
                         currentTime += current.processBurst();
+                        processIoQ(1);
                     }
                     readyQ.add(readyQ.poll());
-                    printProcess();
                 } else if (current.getBurstTime() <= quantum) {
+                    printProcess();
                     while (current.notZero()) {
                         stats.get(current.getProcessIndex()).setRespondTime(currentTime);
                         checkEmptyProcess();
                         removeProcessFromIoQ();
                         currentTime += current.processBurst();
+                        processIoQ(1);
                     }
                     if (!current.notZero()) {
                         readyQ.remove(current);
                         addProcessToQueue();
                     }
-                    printProcess();
                 }
             }
         }
@@ -84,6 +88,15 @@ public class RoundRobin implements Algorithm {
     }
 
     @Override
+    public void processIoQ(int burst) {
+        if (!ioQ.isEmpty()) {
+            for (ProcessModule io : ioQ) {
+                io.ioTimeProcess(burst);
+            }
+        }
+    }
+
+    @Override
     public void removeProcessFromIoQ() {
         if (!ioQ.isEmpty()) {
             Iterator<ProcessModule> ioIterator = ioQ.iterator();
@@ -95,7 +108,10 @@ public class RoundRobin implements Algorithm {
                 }
             }
             if (readyQ.isEmpty()) {
+                int io = currentTime;
                 currentTime = idleTime();
+                processIoQ(currentTime - io);
+                removeProcessFromIoQ();
             }
         }
     }
