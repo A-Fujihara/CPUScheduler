@@ -1,29 +1,19 @@
 package src;
 
+
+import src.Algorithm.Algorithm;
 import src.Algorithm.FCFS;
 import src.Algorithm.RoundRobin;
-import src.Algorithm.Statistics;
 
-import java.util.*;
-
+import java.util.ArrayList;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        List<Process> processes = new ArrayList<>();
-        processes.add(new Process(1, Arrays.asList(5, 27, 3, 31, 5, 43, 4, 18, 6, 22, 4, 26, 3, 24, 4)));
-        processes.add(new Process(2, Arrays.asList(4, 48, 5, 44, 7, 42, 12, 37, 9, 76, 4, 41, 9, 31, 7, 43, 8)));
-        processes.add(new Process(3, Arrays.asList(8, 33, 12, 41, 18, 65, 14, 21, 4, 61, 15, 18, 14, 26, 5, 31, 6)));
-        processes.add(new Process(4, Arrays.asList(3, 35, 4, 41, 5, 45, 3, 51, 4, 61, 5, 54, 6, 82, 5, 77, 3)));
-        processes.add(new Process(5, Arrays.asList(16, 24, 17, 21, 5, 36, 16, 26, 7, 31, 13, 28, 11, 21, 6, 13, 3, 11, 4)));
-        processes.add(new Process(6, Arrays.asList(11, 22, 4, 8, 5, 10, 6, 12, 7, 14, 9, 18, 12, 24, 15, 30, 8)));
-        processes.add(new Process(7, Arrays.asList(14, 46, 17, 41, 11, 42, 15, 21, 4, 32, 7, 19, 16, 33, 10)));
-        processes.add(new Process(8, Arrays.asList(4, 14, 5, 33, 6, 51, 14, 73, 16, 87, 6)));
 
-        FCFS fcfs = new FCFS(processes,true,true,true,true,true);
-        fcfs.algorithm();
-        RoundRobin roundRobin = new RoundRobin(processes, 5,true,true,true,true,true);
-        roundRobin.algorithm();
-
+        Scheduler schedule = new Scheduler(true,true,true,true,true);
+        schedule.FCFS();
+        schedule.RR(5);
 
 
     }
