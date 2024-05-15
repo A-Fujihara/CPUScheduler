@@ -17,11 +17,11 @@ public class RoundRobin implements Algorithm {
     private int currentTime;
     private final int quantum;
     private double idleTime;
-    private boolean currentExecutionTime;
-    private boolean runningProcess;
-    private boolean readQueue;
-    private boolean ioProcess;
-    private boolean completed;
+    private final boolean printCurrenTime;
+    private final boolean printCurrentProcess;
+    private final boolean printReadyQueue;
+    private final boolean printIoProcess;
+    private final boolean printCompleted;
 
     public RoundRobin(List<Process> processes, int quantum, boolean currentExecutionTime, boolean runningProcess,
                       boolean readQueue, boolean ioProcess, boolean completed) {
@@ -33,11 +33,11 @@ public class RoundRobin implements Algorithm {
         this.currentTime = 0;
         this.quantum = quantum;
         this.idleTime = 0;
-        this.currentExecutionTime = currentExecutionTime;
-        this.runningProcess = runningProcess;
-        this.readQueue = readQueue;
-        this.ioProcess = ioProcess;
-        this.completed = completed;
+        this.printCurrenTime = currentExecutionTime;
+        this.printCurrentProcess = runningProcess;
+        this.printReadyQueue = readQueue;
+        this.printIoProcess = ioProcess;
+        this.printCompleted = completed;
 
         for (Process process : processes) {
             this.processes.add(process);
@@ -47,7 +47,7 @@ public class RoundRobin implements Algorithm {
 
     @Override
     public void algorithm() {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter("src/output/RoundRobin.txt"))){
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("src/output/RoundRobin.txt"))) {
             while (!this.processes.isEmpty()) {
                 addProcessToQueue();
                 checkEmptyProcess();
@@ -82,9 +82,9 @@ public class RoundRobin implements Algorithm {
                     }
                 }
             }
-            writer.write(completed());
+            writer.write(printCompleted());
             writer.write(getStatistic());
-        }catch (IOException e) {
+        } catch (IOException e) {
             throw new RuntimeException(e);
         }
 
@@ -195,10 +195,10 @@ public class RoundRobin implements Algorithm {
     String printProcess() {
         StringBuilder output = new StringBuilder();
         Queue<ProcessModule> print = new ArrayDeque<>(readyQ);
-        if (currentExecutionTime == true) {
+        if (printCurrenTime == true) {
             output.append("Current Time: ").append(currentTime).append("\n");
         }
-        if (runningProcess == true) {
+        if (printCurrentProcess == true) {
             if (readyQ.isEmpty()) {
                 output.append("Next process on the CPU: [idle]\n");
             } else {
@@ -207,7 +207,7 @@ public class RoundRobin implements Algorithm {
             }
             output.append("..................................................\n");
         }
-        if (readQueue == true) {
+        if (printReadyQueue == true) {
             if (readyQ.isEmpty()) {
                 output.append("List of processes in the ready queue: \n");
                 output.append("Process\tBurst\n");
@@ -223,7 +223,7 @@ public class RoundRobin implements Algorithm {
             }
             output.append("..................................................\n");
         }
-        if (ioProcess == true) {
+        if (printIoProcess == true) {
             if (ioQ.isEmpty()) {
                 output.append("List of processes in I/O: \n");
                 output.append("Process\tBurst\n");
@@ -238,7 +238,7 @@ public class RoundRobin implements Algorithm {
             }
             output.append("..................................................\n");
         }
-        if (completed== true) {
+        if (printCompleted == true) {
             if (!completedProcesses.isEmpty()) {
                 output.append("Completed: ").append(Arrays.toString(completedProcesses.toArray())).append("\n");
                 output.append("::::::::::::::::::::::::::::::::::::::::::::::::::\n");
@@ -248,9 +248,9 @@ public class RoundRobin implements Algorithm {
         return output.toString();
     }
 
-    String completed() {
+    String printCompleted() {
         StringBuilder output = new StringBuilder();
-        if (completed== true) {
+        if (printCompleted == true) {
             output.append("Finished\n");
             output.append("Total Time:\t").append(currentTime).append("\n");
             output.append("CPU Utilization:\t");

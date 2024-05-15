@@ -1,5 +1,9 @@
 package src;
 
+/**
+ * Represents a module within a process.
+ * Modules can have different characteristics such as burst time and I/O operations.
+ */
 public class ProcessModule {
     private Integer burstTime;
     private final boolean ioModule;
@@ -8,6 +12,14 @@ public class ProcessModule {
     private int initiatedTime;
     private int ioTime;
 
+    /**
+     * Constructs a new process module with the given burst time, process ID, process index, and I/O module indicator.
+     *
+     * @param burst      The burst time of this module.
+     * @param processID  The ID of the process to which this module belongs.
+     * @param processIndex The index of this process in the system.
+     * @param ioModule   Indicates whether this module involves I/O operations.
+     */
     public ProcessModule(Integer burst, Integer processID,int processIndex, boolean ioModule) {
         this.burstTime = burst;
         this.ioModule = ioModule;

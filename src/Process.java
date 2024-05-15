@@ -5,11 +5,21 @@ import java.util.Deque;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Represents a process in a computer system.
+ * Each process consists of one or more modules that can be executed.
+ */
 public class Process {
     private final int processID;
     private final int processIndex;
     private final Deque<ProcessModule> process;
 
+    /**
+     * Constructs a new process with the given process ID and burst time for each module.
+     *
+     * @param processID  The unique identifier for this process.
+     * @param burstTime  The burst time for each module in the process.
+     */
     public Process (int processID, List<Integer> burstTime) {
         this.processID = processID;
         this.processIndex = processID - 1;
@@ -44,73 +54,11 @@ public class Process {
     public boolean isEmptyProcessModule() {
         return !process.iterator().hasNext();
     }
-
     public ProcessModule peekModule() {
         return process.peek();
     }
-
     public Integer checkBurstTimeModule() {
         return Objects.requireNonNull(process.peek()).getBurstTime();
     }
-
-//    public void executeBurst() {
-//        ProcessModule currentModule = process.peek();
-//        assert currentModule != null;
-//        if (!currentModule.ioModule()) {
-//            currentModule = process.poll();
-//            assert currentModule != null;
-//            while (currentModule.getBurstTime() != 0) {
-//                currentModule.processBurst();
-//            }
-//        }
-//    }
-//
-//    public void executeBurst(int timeQ) {
-//        ProcessModule currentModule = process.peek();
-//        assert currentModule != null;
-//        if (!currentModule.ioModule() && currentModule.getBurstTime() - timeQ >= 0) {
-//            currentModule = process.poll();
-//            assert currentModule != null;
-//            while (timeQ != 0) {
-//                timeQ--;
-//
-//                currentModule.processBurst();
-//            }
-//        } else {
-//            System.out.println("error: negative burst");
-//        }
-//    }
-//
-//    public void executeIO() {
-//        ProcessModule currentModule = process.peek();
-//        assert currentModule != null;
-//        if (currentModule.ioModule()) {
-//            currentModule = process.poll();
-//            assert currentModule != null;
-//            while (currentModule.getBurstTime() != 0) {
-//                currentModule.processBurst();
-//            }
-//        }
-//    }
-//
-//    public void executeIO(int timeQ) {
-//        ProcessModule currentModule = process.peek();
-//        assert currentModule != null;
-//        if (currentModule.ioModule() && currentModule.getBurstTime() - timeQ >= 0) {
-//            currentModule = process.poll();
-//            assert currentModule != null;
-//            while (timeQ != 0) {
-//                timeQ--;
-//                currentModule.processBurst();
-
-//            }
-
-//        } else {
-
-//            System.out.println("error: negative io burst");
-
-//        }
-
-//    }
 
 }
