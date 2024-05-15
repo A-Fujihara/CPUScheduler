@@ -6,12 +6,14 @@ public class ProcessModule {
     private final int processID;
     private final int processIndex;
     private int initiatedTime;
+    private int ioTime;
 
     public ProcessModule(Integer burst, Integer processID,int processIndex, boolean ioModule) {
         this.burstTime = burst;
         this.ioModule = ioModule;
         this.processID = processID;
         this.processIndex = processIndex;
+        this.ioTime = burst;
     }
     public Integer getBurstTime() {
         return burstTime;
@@ -46,16 +48,11 @@ public class ProcessModule {
             return 0;
         }
     }
-//    public void setBurstTime(Integer burstTime) {
-//        if (burstTime >= 0) {
-//            this.burstTime = burstTime;
-
-//        } else {
-
-//            System.out.println("error: negative burst");
-
-//        }
-
-//    }
+    public void ioTimeProcess(int burstTime) {
+        ioTime = ioTime - burstTime;
+    }
+    public int getIoTime() {
+        return ioTime;
+    }
 
 }

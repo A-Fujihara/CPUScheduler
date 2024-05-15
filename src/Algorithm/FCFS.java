@@ -3,23 +3,46 @@ package src.Algorithm;
 import src.Process;
 import src.ProcessModule;
 
-import java.util.*;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Objects;
+import java.util.Queue;
 
-public class FCFS {
-    Queue<ProcessModule> readyQ;
-    Queue<ProcessModule> ioQ;
-    Queue<Process> processes;
-    ArrayList<String> completedProcesses;
-    List<Statistics> stats;
-    int currentTime;
+public class FCFS implements Algorithm {
+    private Queue<ProcessModule> readyQ;
+    private Queue<ProcessModule> ioQ;
+    private Queue<Process> processes;
+    private ArrayList<String> completedProcesses;
+    private List<Statistics> stats;
+    private int currentTime;
+    private double idleTime;
+    private final boolean currentExecutionTime;
+    private final boolean runningProcess;
+    private final boolean readQueue;
+    private final boolean ioProcess;
+    private final boolean completed;
 
-    public FCFS(List<Process> processes) {
+    public FCFS(List<Process> processes, boolean currentExecutionTime, boolean runningProcess,
+                boolean readQueue, boolean ioProcess, boolean completed) {
         this.readyQ = new ArrayDeque<>();
         this.ioQ = new ArrayDeque<>();
         this.processes = new ArrayDeque<>();
         this.completedProcesses = new ArrayList<>();
         this.stats = new ArrayList<>();
-        currentTime = 0;
+        this.currentTime = 0;
+        this.idleTime = 0;
+        this.currentExecutionTime = currentExecutionTime;
+        this.runningProcess = runningProcess;
+        this.readQueue = readQueue;
+        this.ioProcess = ioProcess;
+        this.completed = completed;
 
         for (Process process : processes) {
             this.processes.add(process);
@@ -32,29 +55,39 @@ public class FCFS {
             System.out.println("No processes to schedule.");
             return;
         }
-        while (!this.processes.isEmpty()) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("src/output/FCFS.txt"))){
+            while (!this.processes.isEmpty()) {
 
-            addProcessToQueue();
-            checkEmptyProcess();
-            removeProcessFromIoQ();
-            printProcess();
-
-            for (ProcessModule current : readyQ) {
-                while (current.notZero()) {
-                    stats.get(current.getProcessIndex()).setRespondTime(currentTime);
-                    checkEmptyProcess();
-                    removeProcessFromIoQ();
-                    currentTime += current.processBurst();
+                addProcessToQueue();
+                checkEmptyProcess();
+                if (readyQ.isEmpty()) {
+                    writer.write(printProcess());
                 }
-                if (!current.notZero()) {
-                    readyQ.remove(current);
-                    addProcessToQueue();
+                removeProcessFromIoQ();
+
+                for (ProcessModule current : readyQ) {
+                    writer.write(printProcess());
+                    checkEmptyProcess();
+                    while (current.notZero()) {
+                        stats.get(current.getProcessIndex()).setRespondTime(currentTime);
+                        currentTime += current.processBurst();
+                        processIoQ(1);
+                        removeProcessFromIoQ();
+                    }
+                    if (!current.notZero()) {
+                        readyQ.remove(current);
+                        addProcessToQueue();
+                    }
                 }
             }
+            writer.write(completed());
+            getStatistic();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
-    private void addProcessToQueue() {
+    public void addProcessToQueue() {
         for (Process process : processes) {
             if (!process.isEmptyProcessModule()) {
                 if (!isInIoQueue(process.getProcessID()) && !process.isIoModule()) {
@@ -71,7 +104,15 @@ public class FCFS {
         }
     }
 
-    private void removeProcessFromIoQ() {
+    public void processIoQ(int burst) {
+        if (!ioQ.isEmpty()) {
+            for (ProcessModule io : ioQ) {
+                io.ioTimeProcess(burst);
+            }
+        }
+    }
+
+    public void removeProcessFromIoQ() {
         if (!ioQ.isEmpty()) {
             Iterator<ProcessModule> ioIterator = ioQ.iterator();
             while (ioIterator.hasNext()) {
@@ -82,12 +123,16 @@ public class FCFS {
                 }
             }
             if (readyQ.isEmpty()) {
+                int io = currentTime;
                 currentTime = idleTime();
+                this.idleTime += (currentTime - io);
+                processIoQ(currentTime - io);
+                removeProcessFromIoQ();
             }
         }
     }
 
-    private void checkEmptyProcess() {
+    public void checkEmptyProcess() {
         Iterator<Process> iterator = processes.iterator();
         while (iterator.hasNext()) {
             Process current = iterator.next();
@@ -103,8 +148,8 @@ public class FCFS {
         }
     }
 
-    private int idleTime() {
-        int idle = ioQ.peek().getIoCompletionTime();
+    public int idleTime() {
+        int idle = Objects.requireNonNull(ioQ.peek()).getIoCompletionTime();
         if (readyQ.isEmpty()) {
             for (ProcessModule current : ioQ) {
                 if (idle > current.getIoCompletionTime()) {
@@ -115,7 +160,7 @@ public class FCFS {
         return idle;
     }
 
-    private boolean isInIoQueue(int processID) {
+    public boolean isInIoQueue(int processID) {
         if (ioQ.isEmpty()) {
             return false;
         }
@@ -127,7 +172,7 @@ public class FCFS {
         return false;
     }
 
-    private boolean isInReadyQ(int processID) {
+    public boolean isInReadyQ(int processID) {
         for (ProcessModule current : readyQ) {
             if (current.getProcessID() == processID) {
                 return true;
@@ -136,94 +181,125 @@ public class FCFS {
         return false;
     }
 
-    private void printProcess() {
-        if (readyQ.isEmpty()) {
-            System.out.println("Current Time: " + currentTime);
-            System.out.println("Next process on the CPU: [idle]");
-            System.out.println("..................................................");
-            System.out.println("List of processes in the ready queue: ");
-            System.out.println("Process\tBurst");
-            System.out.println("\t[empty]");
-            System.out.println("..................................................");
-
-        } else {
-            Queue<ProcessModule> print = new ArrayDeque<>(readyQ);
-            System.out.println("Current Time: " + currentTime);
-            System.out.println("Next process on the CPU: P" + Objects.requireNonNull(print.poll()).getProcessID());
-            System.out.println("..................................................");
-            System.out.println("List of processes in the ready queue: ");
-            System.out.println("Process\tBurst");
-            for (ProcessModule current : print) {
-                System.out.print("P" + current.getProcessID());
-                System.out.println("\t\t" + current.getBurstTime());
+    String printProcess() {
+        StringBuilder output = new StringBuilder();
+        Queue<ProcessModule> print = new ArrayDeque<>(readyQ);
+        if (currentExecutionTime == true) {
+            output.append("Current Time: ").append(currentTime).append("\n");
+        }
+        if (runningProcess == true) {
+            if (readyQ.isEmpty()) {
+                output.append("Next process on the CPU: [idle]\n");
+            } else {
+                output.append("Next process on the CPU: P").append(Objects.requireNonNull(print.poll()).getProcessID());
+                output.append("\n");
             }
-            System.out.println("..................................................");
+            output.append("..................................................\n");
         }
-        if (ioQ.isEmpty()) {
-            System.out.println("List of processes in I/O: ");
-            System.out.println("Process\tBurst");
-            System.out.println("\t[empty]");
-            System.out.println("..................................................");
-        } else {
-            System.out.println("List of processes in I/O: ");
-            System.out.println("Process\tBurst");
-            for (ProcessModule current : ioQ) {
-                System.out.print("P" + current.getProcessID());
-                System.out.println("\t\t" + current.getBurstTime());
+        if (readQueue == true) {
+            if (readyQ.isEmpty()) {
+                output.append("List of processes in the ready queue: \n");
+                output.append("Process\tBurst\n");
+                output.append("\t[empty]\n");
+            } else {
+                output.append("List of processes in the ready queue: \n");
+                output.append("Process\tBurst\n");
+                for (ProcessModule current : print) {
+                    output.append("P").append(current.getProcessID());
+                    output.append("\t\t").append(current.getBurstTime());
+                    output.append("\n");
+                }
             }
-            System.out.println("..................................................");
+            output.append("..................................................\n");
         }
-        if (!completedProcesses.isEmpty()) {
-            System.out.println("Completed: " + Arrays.toString(completedProcesses.toArray()));
-            System.out.println("::::::::::::::::::::::::::::::::::::::::::::::::::");
+        if (ioProcess == true) {
+            if (ioQ.isEmpty()) {
+                output.append("List of processes in I/O: \n");
+                output.append("Process\tBurst\n");
+                output.append("\t[empty]\n");
+            } else {
+                output.append("List of processes in I/O: \n");
+                output.append("Process\tBurst\n");
+                for (ProcessModule current : ioQ) {
+                    output.append("P").append(current.getProcessID());
+                    output.append("\t\t").append(current.getIoTime()).append("\n");
+                }
+            }
+            output.append("..................................................\n");
         }
+        if (completed== true) {
+            if (!completedProcesses.isEmpty()) {
+                output.append("Completed: ").append(Arrays.toString(completedProcesses.toArray())).append("\n");
+                output.append("::::::::::::::::::::::::::::::::::::::::::::::::::\n");
+            }
+        }
+        System.out.println(output);
+        return output.toString();
     }
 
-    public void getStatistic() {
+    String completed() {
+        StringBuilder output = new StringBuilder();
+        if (completed== true) {
+            output.append("Finished\n");
+            output.append("Total Time:\t").append(currentTime).append("\n");
+            output.append("CPU Utilization:\t");
+            output.append(String.format("%.4f", (currentTime - idleTime) * 100 / currentTime)).append("%\n");
+            System.out.println(output);
+        }
+        return output.toString();
+    }
+
+    public String getStatistic() {
+
         double wait = 0;
         double turnaround = 0;
         double respond = 0;
         int totalProcess = 0;
 
-        System.out.print("Waiting Times \t\t");
+        StringBuilder output = new StringBuilder();
+
+        output.append("Waiting Times \t\t");
         for (Statistics current : stats) {
-            System.out.print("P" + current.getProcessID() + "\t");
+            output.append("P").append(current.getProcessID()).append("\t");
         }
-        System.out.println();
-        System.out.print("\t\t\t\t\t");
+        output.append("\n");
+        output.append("\t\t\t\t\t");
         for (Statistics current : stats) {
-            System.out.print(current.getWaitingTime() + " ");
+            output.append(current.getWaitingTime()).append("\t");
             wait += current.getWaitingTime();
             totalProcess++;
         }
-        System.out.println();
-        System.out.println("Average Wait: \t\t" + wait / totalProcess);
+        output.append("\n");
+        output.append("Average Wait: \t\t").append(wait / totalProcess).append("\n");
 
-        System.out.print("Turnaround Times \t");
+        output.append("Turnaround Times \t");
         for (Statistics current : stats) {
-            System.out.print("P" + current.getProcessID() + "\t");
+            output.append("P").append(current.getProcessID()).append("\t");
         }
-        System.out.println();
-        System.out.print("\t\t\t\t\t");
+        output.append("\n");
+        output.append("\t\t\t\t\t");
         for (Statistics current : stats) {
-            System.out.print(current.getTurnaroundTime() + "\t");
+            output.append(current.getTurnaroundTime()).append("\t");
             turnaround += current.getTurnaroundTime();
         }
-        System.out.println();
-        System.out.println("Average Wait: \t\t" + turnaround / totalProcess);
+        output.append("\n");
+        output.append("Average Turnaround: ").append(turnaround / totalProcess);
+        output.append("\n");
 
-        System.out.print("Response Times \t\t");
+        output.append("Response Times \t\t");
         for (Statistics current : stats) {
-            System.out.print("P" + current.getProcessID() + "\t");
+            output.append("P").append(current.getProcessID()).append("\t");
         }
-        System.out.println();
-        System.out.print("\t\t\t\t\t");
+        output.append("\n");
+        output.append("\t\t\t\t\t");
         for (Statistics current : stats) {
-            System.out.print(current.getRespondTime() + "\t");
+            output.append(current.getRespondTime()).append("\t");
             respond += current.getRespondTime();
         }
-        System.out.println();
-        System.out.println("Average Wait: \t\t" + respond / totalProcess);
+        output.append("\n");
+        output.append("Average Response: \t").append(respond / totalProcess);
+        output.append("\n");
+        System.out.println(output);
+        return output.toString();
     }
-
 }

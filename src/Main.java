@@ -1,6 +1,7 @@
 package src;
 
 import src.Algorithm.FCFS;
+import src.Algorithm.RoundRobin;
 import src.Algorithm.Statistics;
 
 import java.util.*;
@@ -18,8 +19,12 @@ public class Main {
         processes.add(new Process(7, Arrays.asList(14, 46, 17, 41, 11, 42, 15, 21, 4, 32, 7, 19, 16, 33, 10)));
         processes.add(new Process(8, Arrays.asList(4, 14, 5, 33, 6, 51, 14, 73, 16, 87, 6)));
 
-        FCFS a = new FCFS(processes);
-        a.algorithm();
-        a.getStatistic();
+        FCFS fcfs = new FCFS(processes,true,true,true,true,true);
+        fcfs.algorithm();
+        RoundRobin roundRobin = new RoundRobin(processes, 5,true,true,true,true,true);
+        roundRobin.algorithm();
+
+
+
     }
 }
