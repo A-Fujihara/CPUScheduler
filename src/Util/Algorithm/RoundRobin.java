@@ -194,7 +194,7 @@ public class RoundRobin implements Algorithm {
         return false;
     }
 
-    String printProcess() {
+    public String printProcess() {
         StringBuilder output = new StringBuilder();
         Queue<ProcessModule> print = new ArrayDeque<>(readyQ);
         if (printCurrenTime == true) {
@@ -212,11 +212,11 @@ public class RoundRobin implements Algorithm {
         if (printReadyQueue == true) {
             if (readyQ.isEmpty()) {
                 output.append("List of processes in the ready queue: \n");
-                output.append("Uilt.Process\tBurst\n");
+                output.append("Process\tBurst\n");
                 output.append("\t[empty]\n");
             } else {
                 output.append("List of processes in the ready queue: \n");
-                output.append("Uilt.Process\tBurst\n");
+                output.append("Process\tBurst\n");
                 for (ProcessModule current : print) {
                     output.append("P").append(current.getProcessID());
                     output.append("\t\t").append(current.getBurstTime());
@@ -228,11 +228,11 @@ public class RoundRobin implements Algorithm {
         if (printIoProcess == true) {
             if (ioQ.isEmpty()) {
                 output.append("List of processes in I/O: \n");
-                output.append("Uilt.Process\tBurst\n");
+                output.append("Process\tBurst\n");
                 output.append("\t[empty]\n");
             } else {
                 output.append("List of processes in I/O: \n");
-                output.append("Uilt.Process\tBurst\n");
+                output.append("Process\tBurst\n");
                 for (ProcessModule current : ioQ) {
                     output.append("P").append(current.getProcessID());
                     output.append("\t\t").append(current.getIoTime()).append("\n");
@@ -250,7 +250,7 @@ public class RoundRobin implements Algorithm {
         return output.toString();
     }
 
-    String printCompleted() {
+    public String printCompleted() {
         StringBuilder output = new StringBuilder();
         if (printCompleted == true) {
             output.append("Finished\n");
@@ -262,7 +262,7 @@ public class RoundRobin implements Algorithm {
         return output.toString();
     }
 
-    String getStatistic() {
+    public String getStatistic() {
 
         double wait = 0;
         double turnaround = 0;
