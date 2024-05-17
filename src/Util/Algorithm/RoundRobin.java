@@ -1,7 +1,9 @@
-package src.Algorithm;
+package Util.Algorithm;
 
-import src.Process;
-import src.ProcessModule;
+
+import Util.Process;
+import Util.ProcessModule;
+import Util.Statistics;
 
 import java.io.BufferedWriter;
 import java.io.FileWriter;
@@ -210,11 +212,11 @@ public class RoundRobin implements Algorithm {
         if (printReadyQueue == true) {
             if (readyQ.isEmpty()) {
                 output.append("List of processes in the ready queue: \n");
-                output.append("Process\tBurst\n");
+                output.append("Uilt.Process\tBurst\n");
                 output.append("\t[empty]\n");
             } else {
                 output.append("List of processes in the ready queue: \n");
-                output.append("Process\tBurst\n");
+                output.append("Uilt.Process\tBurst\n");
                 for (ProcessModule current : print) {
                     output.append("P").append(current.getProcessID());
                     output.append("\t\t").append(current.getBurstTime());
@@ -226,11 +228,11 @@ public class RoundRobin implements Algorithm {
         if (printIoProcess == true) {
             if (ioQ.isEmpty()) {
                 output.append("List of processes in I/O: \n");
-                output.append("Process\tBurst\n");
+                output.append("Uilt.Process\tBurst\n");
                 output.append("\t[empty]\n");
             } else {
                 output.append("List of processes in I/O: \n");
-                output.append("Process\tBurst\n");
+                output.append("Uilt.Process\tBurst\n");
                 for (ProcessModule current : ioQ) {
                     output.append("P").append(current.getProcessID());
                     output.append("\t\t").append(current.getIoTime()).append("\n");

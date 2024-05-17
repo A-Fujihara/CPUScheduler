@@ -2,7 +2,7 @@ Current Time: 0
 Next process on the CPU: P1
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P2		4
 P3		8
 P4		3
@@ -12,14 +12,14 @@ P7		14
 P8		4
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 	[empty]
 ..................................................
 Current Time: 5
 Next process on the CPU: P2
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P3		8
 P4		3
 P5		16
@@ -28,14 +28,14 @@ P7		14
 P8		4
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P1		27
 ..................................................
 Current Time: 9
 Next process on the CPU: P3
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P4		3
 P5		16
 P6		11
@@ -43,7 +43,7 @@ P7		14
 P8		4
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P1		23
 P2		48
 ..................................................
@@ -51,14 +51,14 @@ Current Time: 17
 Next process on the CPU: P4
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P5		16
 P6		11
 P7		14
 P8		4
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P1		15
 P2		40
 P3		33
@@ -67,13 +67,13 @@ Current Time: 20
 Next process on the CPU: P5
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P6		11
 P7		14
 P8		4
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P1		12
 P2		37
 P3		30
@@ -83,13 +83,13 @@ Current Time: 36
 Next process on the CPU: P6
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P7		14
 P8		4
 P1		3
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P2		21
 P3		14
 P4		19
@@ -99,12 +99,12 @@ Current Time: 47
 Next process on the CPU: P7
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P8		4
 P1		3
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P2		10
 P3		3
 P4		8
@@ -115,7 +115,7 @@ Current Time: 61
 Next process on the CPU: P8
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P1		3
 P3		12
 P4		4
@@ -123,7 +123,7 @@ P2		5
 P5		17
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P6		8
 P7		46
 ..................................................
@@ -131,14 +131,14 @@ Current Time: 65
 Next process on the CPU: P1
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P3		12
 P4		4
 P2		5
 P5		17
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P6		4
 P7		42
 P8		14
@@ -147,13 +147,13 @@ Current Time: 68
 Next process on the CPU: P3
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P4		4
 P2		5
 P5		17
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P6		1
 P7		39
 P8		11
@@ -163,14 +163,14 @@ Current Time: 80
 Next process on the CPU: P4
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P2		5
 P5		17
 P6		4
 P8		5
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P7		27
 P1		19
 P3		41
@@ -179,13 +179,13 @@ Current Time: 84
 Next process on the CPU: P2
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P5		17
 P6		4
 P8		5
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P7		23
 P1		15
 P3		37
@@ -195,12 +195,12 @@ Current Time: 89
 Next process on the CPU: P5
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P6		4
 P8		5
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P7		18
 P1		10
 P3		32
@@ -211,12 +211,12 @@ Current Time: 106
 Next process on the CPU: P6
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P8		5
 P1		5
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P7		1
 P3		15
 P4		19
@@ -227,12 +227,12 @@ Current Time: 110
 Next process on the CPU: P8
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P1		5
 P7		17
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P3		11
 P4		15
 P2		23
@@ -243,11 +243,11 @@ Current Time: 115
 Next process on the CPU: P1
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P7		17
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P3		6
 P4		10
 P2		18
@@ -259,11 +259,11 @@ Current Time: 120
 Next process on the CPU: P7
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P6		5
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P3		1
 P4		5
 P2		13
@@ -275,14 +275,14 @@ Current Time: 137
 Next process on the CPU: P6
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P3		18
 P4		5
 P5		5
 P2		7
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P8		11
 P1		26
 P7		41
@@ -291,13 +291,13 @@ Current Time: 142
 Next process on the CPU: P3
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P4		5
 P5		5
 P2		7
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P8		6
 P1		21
 P7		36
@@ -307,14 +307,14 @@ Current Time: 160
 Next process on the CPU: P4
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P5		5
 P2		7
 P8		6
 P6		6
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P1		3
 P7		18
 P3		65
@@ -323,14 +323,14 @@ Current Time: 165
 Next process on the CPU: P5
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P2		7
 P8		6
 P6		6
 P1		4
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P7		13
 P3		60
 P4		45
@@ -339,13 +339,13 @@ Current Time: 170
 Next process on the CPU: P2
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P8		6
 P6		6
 P1		4
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P7		8
 P3		55
 P4		40
@@ -355,12 +355,12 @@ Current Time: 177
 Next process on the CPU: P8
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P6		6
 P1		4
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P7		1
 P3		48
 P4		33
@@ -371,12 +371,12 @@ Current Time: 183
 Next process on the CPU: P6
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P1		4
 P7		11
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P3		42
 P4		27
 P5		23
@@ -387,11 +387,11 @@ Current Time: 189
 Next process on the CPU: P1
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P7		11
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P3		36
 P4		21
 P5		17
@@ -403,10 +403,10 @@ Current Time: 193
 Next process on the CPU: P7
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P3		32
 P4		17
 P5		13
@@ -419,10 +419,10 @@ Current Time: 204
 Next process on the CPU: P6
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P3		21
 P4		6
 P5		2
@@ -435,12 +435,12 @@ Current Time: 211
 Next process on the CPU: P5
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P4		3
 P1		6
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P3		14
 P2		8
 P8		23
@@ -451,14 +451,14 @@ Current Time: 227
 Next process on the CPU: P4
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P1		6
 P2		12
 P3		14
 P6		9
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P8		7
 P7		19
 P5		26
@@ -467,13 +467,13 @@ Current Time: 230
 Next process on the CPU: P1
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P2		12
 P3		14
 P6		9
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P8		4
 P7		16
 P5		23
@@ -483,13 +483,13 @@ Current Time: 236
 Next process on the CPU: P2
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P3		14
 P6		9
 P8		14
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P7		10
 P5		17
 P4		45
@@ -499,13 +499,13 @@ Current Time: 248
 Next process on the CPU: P3
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P6		9
 P8		14
 P7		15
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P5		5
 P4		33
 P1		10
@@ -515,14 +515,14 @@ Current Time: 262
 Next process on the CPU: P6
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P8		14
 P7		15
 P5		7
 P1		4
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P4		19
 P2		23
 P3		21
@@ -531,13 +531,13 @@ Current Time: 271
 Next process on the CPU: P8
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P7		15
 P5		7
 P1		4
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P4		10
 P2		14
 P3		12
@@ -547,7 +547,7 @@ Current Time: 285
 Next process on the CPU: P7
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P5		7
 P1		4
 P4		4
@@ -555,7 +555,7 @@ P3		4
 P2		9
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P6		4
 P8		73
 ..................................................
@@ -563,7 +563,7 @@ Current Time: 300
 Next process on the CPU: P5
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P1		4
 P4		4
 P3		4
@@ -571,7 +571,7 @@ P2		9
 P6		12
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P8		58
 P7		21
 ..................................................
@@ -579,14 +579,14 @@ Current Time: 307
 Next process on the CPU: P1
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P4		4
 P3		4
 P2		9
 P6		12
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P8		51
 P7		14
 P5		31
@@ -595,13 +595,13 @@ Current Time: 311
 Next process on the CPU: P4
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P3		4
 P2		9
 P6		12
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P8		47
 P7		10
 P5		27
@@ -611,12 +611,12 @@ Current Time: 315
 Next process on the CPU: P3
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P2		9
 P6		12
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P8		43
 P7		6
 P5		23
@@ -627,11 +627,11 @@ Current Time: 319
 Next process on the CPU: P2
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P6		12
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P8		39
 P7		2
 P5		19
@@ -643,11 +643,11 @@ Current Time: 328
 Next process on the CPU: P6
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P7		4
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P8		30
 P5		10
 P1		9
@@ -659,12 +659,12 @@ Current Time: 340
 Next process on the CPU: P7
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P1		3
 P5		13
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P8		18
 P4		36
 P3		40
@@ -675,11 +675,11 @@ Current Time: 344
 Next process on the CPU: P1
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P5		13
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P8		14
 P4		32
 P3		36
@@ -691,10 +691,10 @@ Current Time: 347
 Next process on the CPU: P5
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P8		11
 P4		29
 P3		33
@@ -707,10 +707,10 @@ Current Time: 360
 Next process on the CPU: P8
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P4		16
 P3		20
 P2		44
@@ -723,13 +723,13 @@ Current Time: 376
 Next process on the CPU: P6
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P1		4
 P4		5
 P7		7
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P3		4
 P2		28
 P5		12
@@ -739,14 +739,14 @@ Current Time: 391
 Next process on the CPU: P1
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P4		5
 P7		7
 P3		15
 P5		11
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P2		13
 P8		72
 P6		30
@@ -755,13 +755,13 @@ Current Time: 395
 Next process on the CPU: P4
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P7		7
 P3		15
 P5		11
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P2		9
 P8		68
 P6		26
@@ -770,12 +770,12 @@ Current Time: 400
 Next process on the CPU: P7
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P3		15
 P5		11
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P2		4
 P8		63
 P6		21
@@ -787,12 +787,12 @@ Current Time: 407
 Next process on the CPU: P3
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P5		11
 P2		4
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P8		56
 P6		14
 P4		47
@@ -804,12 +804,12 @@ Current Time: 422
 Next process on the CPU: P5
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P2		4
 P6		8
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P8		41
 P4		32
 P7		4
@@ -821,12 +821,12 @@ Current Time: 433
 Next process on the CPU: P2
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P6		8
 P7		16
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P8		30
 P4		21
 P3		7
@@ -838,11 +838,11 @@ Current Time: 437
 Next process on the CPU: P6
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P7		16
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P8		26
 P4		17
 P3		3
@@ -855,11 +855,11 @@ Current Time: 445
 Next process on the CPU: P7
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P3		14
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P8		18
 P4		9
 P5		9
@@ -871,12 +871,12 @@ Current Time: 461
 Next process on the CPU: P3
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P4		6
 P5		6
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P8		2
 P2		17
 P7		33
@@ -887,12 +887,12 @@ Current Time: 475
 Next process on the CPU: P4
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P5		6
 P8		6
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P2		3
 P7		19
 P3		26
@@ -903,12 +903,12 @@ Current Time: 481
 Next process on the CPU: P5
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P8		6
 P2		9
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P7		13
 P3		20
 P4		82
@@ -919,11 +919,11 @@ Current Time: 487
 Next process on the CPU: P8
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P2		9
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P7		7
 P3		14
 P4		76
@@ -935,10 +935,10 @@ Current Time: 493
 Next process on the CPU: P2
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P7		1
 P3		8
 P4		70
@@ -950,12 +950,12 @@ Current Time: 502
 Next process on the CPU: P7
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P5		3
 P3		5
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P4		61
 P2		31
 ..................................................
@@ -965,11 +965,11 @@ Current Time: 512
 Next process on the CPU: P5
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 P3		5
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P4		51
 P2		21
 ..................................................
@@ -979,10 +979,10 @@ Current Time: 515
 Next process on the CPU: P3
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P4		48
 P2		18
 P5		11
@@ -993,11 +993,11 @@ Current Time: 520
 Next process on the CPU: [idle]
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 	[empty]
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P4		43
 P2		13
 P5		6
@@ -1009,10 +1009,10 @@ Current Time: 526
 Next process on the CPU: P5
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P4		37
 P2		7
 P3		25
@@ -1023,11 +1023,11 @@ Current Time: 530
 Next process on the CPU: [idle]
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 	[empty]
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P4		33
 P2		3
 P3		21
@@ -1038,10 +1038,10 @@ Current Time: 533
 Next process on the CPU: P2
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P4		30
 P3		18
 ..................................................
@@ -1051,11 +1051,11 @@ Current Time: 540
 Next process on the CPU: [idle]
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 	[empty]
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P4		23
 P3		11
 P2		43
@@ -1066,10 +1066,10 @@ Current Time: 551
 Next process on the CPU: P3
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P4		12
 P2		32
 ..................................................
@@ -1079,11 +1079,11 @@ Current Time: 557
 Next process on the CPU: [idle]
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 	[empty]
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P4		6
 P2		26
 ..................................................
@@ -1093,10 +1093,10 @@ Current Time: 563
 Next process on the CPU: P4
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P2		20
 ..................................................
 Completed: [P1, P6, P8, P7, P5, P3]
@@ -1105,11 +1105,11 @@ Current Time: 568
 Next process on the CPU: [idle]
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 	[empty]
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P2		15
 P4		77
 ..................................................
@@ -1119,10 +1119,10 @@ Current Time: 583
 Next process on the CPU: P2
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P4		62
 ..................................................
 Completed: [P1, P6, P8, P7, P5, P3]
@@ -1131,11 +1131,11 @@ Current Time: 591
 Next process on the CPU: [idle]
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 	[empty]
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 P4		54
 ..................................................
 Completed: [P1, P6, P8, P7, P5, P3, P2]
@@ -1144,10 +1144,10 @@ Current Time: 645
 Next process on the CPU: P4
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 	[empty]
 ..................................................
 Completed: [P1, P6, P8, P7, P5, P3, P2]
@@ -1156,11 +1156,11 @@ Current Time: 648
 Next process on the CPU: [idle]
 ..................................................
 List of processes in the ready queue: 
-Process	Burst
+Uilt.Process	Burst
 	[empty]
 ..................................................
 List of processes in I/O: 
-Process	Burst
+Uilt.Process	Burst
 	[empty]
 ..................................................
 Completed: [P1, P6, P8, P7, P5, P3, P2, P4]

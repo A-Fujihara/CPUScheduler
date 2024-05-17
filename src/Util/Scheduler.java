@@ -1,17 +1,16 @@
-package src;
+package Util;
 
-import src.Algorithm.Algorithm;
-import src.Algorithm.FCFS;
-import src.Algorithm.RoundRobin;
 
-import java.io.FileWriter;
-import java.io.IOException;
+import Util.Algorithm.Algorithm;
+import Util.Algorithm.FCFS;
+import Util.Algorithm.RoundRobin;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public class Scheduler {
-//    private final List<Process> processes;
+//    private final List<Uilt.Process> processes;
     boolean printCurrenTime;
     boolean printCurrentProcess;
     boolean printReadyQueue;
