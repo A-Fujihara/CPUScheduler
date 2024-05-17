@@ -1,4 +1,4 @@
-package src.Algorithm;
+package Util;
 
 public class Statistics {
     private int processID;
@@ -15,31 +15,31 @@ public class Statistics {
         this.respondTime = -1;
     }
 
-    int getProcessID() {
+    public int getProcessID() {
         return processID;
     }
 
-    void setTurnaroundTime(int turnaroundTime) {
+    public void setTurnaroundTime(int turnaroundTime) {
         this.turnaroundTime = turnaroundTime;
     }
-    int getTurnaroundTime() {
+    public int getTurnaroundTime() {
         return turnaroundTime;
     }
 
-    int getWaitingTime() {
+    public int getWaitingTime() {
         this.waitingTime = turnaroundTime - totalBurstTime;
         return waitingTime;
     }
-    void setRespondTime(int respondTime) {
+    public void setRespondTime(int respondTime) {
         if (this.respondTime == -1) {
             this.respondTime = respondTime;
         }
     }
 
-    int getRespondTime() {
+    public int getRespondTime() {
         return respondTime;
     }
-    void addTotalBurstTime(int totalBurstTime) {
+    public void addTotalBurstTime(int totalBurstTime) {
         this.totalBurstTime += totalBurstTime;
     }
 
