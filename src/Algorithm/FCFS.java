@@ -4,7 +4,6 @@ import src.Process;
 import src.ProcessModule;
 
 import java.io.BufferedWriter;
-import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayDeque;
@@ -16,18 +15,18 @@ import java.util.Objects;
 import java.util.Queue;
 
 public class FCFS implements Algorithm {
-    private Queue<ProcessModule> readyQ;
-    private Queue<ProcessModule> ioQ;
-    private Queue<Process> processes;
-    private ArrayList<String> completedProcesses;
-    private List<Statistics> stats;
+    private final Queue<ProcessModule> readyQ;
+    private final Queue<ProcessModule> ioQ;
+    private final Queue<Process> processes;
+    private final ArrayList<String> completedProcesses;
+    private final List<Statistics> stats;
     private int currentTime;
     private double idleTime;
-    private final boolean currentExecutionTime;
-    private final boolean runningProcess;
-    private final boolean readQueue;
-    private final boolean ioProcess;
-    private final boolean completed;
+    private final boolean printCurrenTime;
+    private final boolean printCurrentProcess;
+    private final boolean printReadyQueue;
+    private final boolean printIoProcess;
+    private final boolean printCompleted;
 
     public FCFS(List<Process> processes, boolean currentExecutionTime, boolean runningProcess,
                 boolean readQueue, boolean ioProcess, boolean completed) {
@@ -38,11 +37,11 @@ public class FCFS implements Algorithm {
         this.stats = new ArrayList<>();
         this.currentTime = 0;
         this.idleTime = 0;
-        this.currentExecutionTime = currentExecutionTime;
-        this.runningProcess = runningProcess;
-        this.readQueue = readQueue;
-        this.ioProcess = ioProcess;
-        this.completed = completed;
+        this.printCurrenTime = currentExecutionTime;
+        this.printCurrentProcess = runningProcess;
+        this.printReadyQueue = readQueue;
+        this.printIoProcess = ioProcess;
+        this.printCompleted = completed;
 
         for (Process process : processes) {
             this.processes.add(process);
@@ -80,8 +79,8 @@ public class FCFS implements Algorithm {
                     }
                 }
             }
-            writer.write(completed());
-            getStatistic();
+            writer.write(printCompleted());
+            writer.write(getStatistic());
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -184,10 +183,10 @@ public class FCFS implements Algorithm {
     String printProcess() {
         StringBuilder output = new StringBuilder();
         Queue<ProcessModule> print = new ArrayDeque<>(readyQ);
-        if (currentExecutionTime == true) {
+        if (printCurrenTime == true) {
             output.append("Current Time: ").append(currentTime).append("\n");
         }
-        if (runningProcess == true) {
+        if (printCurrentProcess == true) {
             if (readyQ.isEmpty()) {
                 output.append("Next process on the CPU: [idle]\n");
             } else {
@@ -196,7 +195,7 @@ public class FCFS implements Algorithm {
             }
             output.append("..................................................\n");
         }
-        if (readQueue == true) {
+        if (printReadyQueue == true) {
             if (readyQ.isEmpty()) {
                 output.append("List of processes in the ready queue: \n");
                 output.append("Process\tBurst\n");
@@ -212,7 +211,7 @@ public class FCFS implements Algorithm {
             }
             output.append("..................................................\n");
         }
-        if (ioProcess == true) {
+        if (printIoProcess == true) {
             if (ioQ.isEmpty()) {
                 output.append("List of processes in I/O: \n");
                 output.append("Process\tBurst\n");
@@ -227,7 +226,7 @@ public class FCFS implements Algorithm {
             }
             output.append("..................................................\n");
         }
-        if (completed== true) {
+        if (printCompleted == true) {
             if (!completedProcesses.isEmpty()) {
                 output.append("Completed: ").append(Arrays.toString(completedProcesses.toArray())).append("\n");
                 output.append("::::::::::::::::::::::::::::::::::::::::::::::::::\n");
@@ -237,9 +236,9 @@ public class FCFS implements Algorithm {
         return output.toString();
     }
 
-    String completed() {
+    String printCompleted() {
         StringBuilder output = new StringBuilder();
-        if (completed== true) {
+        if (printCompleted == true) {
             output.append("Finished\n");
             output.append("Total Time:\t").append(currentTime).append("\n");
             output.append("CPU Utilization:\t");
