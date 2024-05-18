@@ -75,4 +75,10 @@ public interface Algorithm {
      */
     boolean isInReadyQ(int processID);
 
+    String printProcess();
+
+    String printCompleted();
+
+    String getStatistic();
+
 }
