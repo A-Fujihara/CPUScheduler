@@ -1,9 +1,7 @@
 package Util;
 
 
-import Util.Algorithm.Algorithm;
-import Util.Algorithm.FCFS;
-import Util.Algorithm.RoundRobin;
+import Util.Algorithm.*;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -42,6 +40,11 @@ public class Scheduler {
         Algorithm fcfs = new FCFS(copyProcesses(),printCurrenTime,printCurrentProcess,printReadyQueue,printIoProcess,printCompleted);
         fcfs.algorithm();
     }
+    public void SJF() {
+        Algorithm sjf = new SJF(copyProcesses(),printCurrenTime,printCurrentProcess,printReadyQueue,printIoProcess,printCompleted);
+        sjf.algorithm();
+    }
+
     public void RR(int quantum) {
         Algorithm roundRobin = new RoundRobin(copyProcesses(), quantum,printCurrenTime,printCurrentProcess,printReadyQueue,printIoProcess,printCompleted);
         roundRobin.algorithm();

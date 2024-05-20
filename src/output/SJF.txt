@@ -1,0 +1,1246 @@
+Current Time: 0
+Next process on the CPU: P4
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P4	3
+P2	4
+P3	8
+P8	4
+P5	16
+P6	11
+P7	14
+P1	5
+..................................................
+List of processes in I/O:
+Process	Burst
+[empty]
+..................................................
+Current Time: 3
+Next process on the CPU: P2
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P2	4
+P8	4
+P3	8
+P1	5
+P5	16
+P6	11
+P7	14
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	35
+..................................................
+Current Time: 7
+Next process on the CPU: P8
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P8	4
+P1	5
+P3	8
+P7	14
+P5	16
+P6	11
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	31
+P2	48
+..................................................
+Current Time: 11
+Next process on the CPU: P1
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P1	5
+P6	11
+P3	8
+P7	14
+P5	16
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	27
+P2	44
+P8	14
+..................................................
+Current Time: 16
+Next process on the CPU: P3
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P3	8
+P6	11
+P5	16
+P7	14
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	22
+P2	39
+P8	9
+P1	27
+..................................................
+Current Time: 24
+Next process on the CPU: P6
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P6	11
+P7	14
+P5	16
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	14
+P2	31
+P8	1
+P1	19
+P3	33
+..................................................
+Current Time: 35
+Next process on the CPU: P8
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P8	5
+P7	14
+P5	16
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	3
+P2	20
+P1	8
+P3	22
+P6	22
+..................................................
+Current Time: 40
+Next process on the CPU: P4
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P4	4
+P7	14
+P5	16
+..................................................
+List of processes in I/O:
+Process	Burst
+P2	15
+P1	3
+P3	17
+P6	17
+P8	33
+..................................................
+Current Time: 44
+Next process on the CPU: P1
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P1	3
+P7	14
+P5	16
+..................................................
+List of processes in I/O:
+Process	Burst
+P2	11
+P3	13
+P6	13
+P8	29
+P4	41
+..................................................
+Current Time: 47
+Next process on the CPU: P7
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P7	14
+P5	16
+..................................................
+List of processes in I/O:
+Process	Burst
+P2	8
+P3	10
+P6	10
+P8	26
+P4	38
+P1	31
+..................................................
+Current Time: 61
+Next process on the CPU: P6
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P6	4
+P2	5
+P3	12
+P5	16
+..................................................
+List of processes in I/O:
+Process	Burst
+P8	12
+P4	24
+P1	17
+P7	46
+..................................................
+Current Time: 65
+Next process on the CPU: P2
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P2	5
+P5	16
+P3	12
+..................................................
+List of processes in I/O:
+Process	Burst
+P8	8
+P4	20
+P1	13
+P7	42
+P6	8
+..................................................
+Current Time: 70
+Next process on the CPU: P3
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P3	12
+P5	16
+..................................................
+List of processes in I/O:
+Process	Burst
+P8	3
+P4	15
+P1	8
+P7	37
+P6	3
+P2	44
+..................................................
+Current Time: 82
+Next process on the CPU: P6
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P6	5
+P1	5
+P8	6
+P5	16
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	3
+P7	25
+P2	32
+P3	41
+..................................................
+Current Time: 87
+Next process on the CPU: P4
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P4	5
+P1	5
+P8	6
+P5	16
+..................................................
+List of processes in I/O:
+Process	Burst
+P7	20
+P2	27
+P3	36
+P6	10
+..................................................
+Current Time: 92
+Next process on the CPU: P1
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P1	5
+P5	16
+P8	6
+..................................................
+List of processes in I/O:
+Process	Burst
+P7	15
+P2	22
+P3	31
+P6	5
+P4	45
+..................................................
+Current Time: 97
+Next process on the CPU: P6
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P6	6
+P5	16
+P8	6
+..................................................
+List of processes in I/O:
+Process	Burst
+P7	10
+P2	17
+P3	26
+P4	40
+P1	43
+..................................................
+Current Time: 103
+Next process on the CPU: P8
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P8	6
+P5	16
+..................................................
+List of processes in I/O:
+Process	Burst
+P7	4
+P2	11
+P3	20
+P4	34
+P1	37
+P6	12
+..................................................
+Current Time: 109
+Next process on the CPU: P5
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P5	16
+P7	17
+..................................................
+List of processes in I/O:
+Process	Burst
+P2	5
+P3	14
+P4	28
+P1	31
+P6	6
+P8	51
+..................................................
+Current Time: 125
+Next process on the CPU: P2
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P2	7
+P6	7
+P3	18
+P7	17
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	12
+P1	15
+P8	35
+P5	24
+..................................................
+Current Time: 132
+Next process on the CPU: P6
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P6	7
+P7	17
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	5
+P1	8
+P8	28
+P5	17
+P2	42
+..................................................
+Current Time: 139
+Next process on the CPU: P4
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P4	3
+P7	17
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P1	1
+P8	21
+P5	10
+P2	35
+P6	14
+..................................................
+Current Time: 142
+Next process on the CPU: P1
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P1	4
+P7	17
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P8	18
+P5	7
+P2	32
+P6	11
+P4	51
+..................................................
+Current Time: 146
+Next process on the CPU: P7
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P7	17
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P8	14
+P5	3
+P2	28
+P6	7
+P4	47
+P1	18
+..................................................
+Current Time: 163
+Next process on the CPU: P6
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P6	9
+P8	14
+P5	17
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P2	11
+P4	30
+P1	1
+P7	41
+..................................................
+Current Time: 172
+Next process on the CPU: P1
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P1	6
+P8	14
+P5	17
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P2	2
+P4	21
+P7	32
+P6	18
+..................................................
+Current Time: 178
+Next process on the CPU: P2
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P2	12
+P8	14
+P5	17
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	15
+P7	26
+P6	12
+P1	22
+..................................................
+Current Time: 190
+Next process on the CPU: P6
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P6	12
+P8	14
+P5	17
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	3
+P7	14
+P1	10
+P2	37
+..................................................
+Current Time: 202
+Next process on the CPU: P4
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P4	4
+P8	14
+P1	4
+P3	18
+P5	17
+..................................................
+List of processes in I/O:
+Process	Burst
+P7	2
+P2	25
+P6	24
+..................................................
+Current Time: 206
+Next process on the CPU: P1
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P1	4
+P8	14
+P7	11
+P3	18
+P5	17
+..................................................
+List of processes in I/O:
+Process	Burst
+P2	21
+P6	20
+P4	61
+..................................................
+Current Time: 210
+Next process on the CPU: P7
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P7	11
+P8	14
+P5	17
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P2	17
+P6	16
+P4	57
+P1	26
+..................................................
+Current Time: 221
+Next process on the CPU: P8
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P8	14
+P3	18
+P5	17
+..................................................
+List of processes in I/O:
+Process	Burst
+P2	6
+P6	5
+P4	46
+P1	15
+P7	42
+..................................................
+Current Time: 235
+Next process on the CPU: P2
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P2	9
+P6	15
+P5	17
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	32
+P1	1
+P7	28
+P8	73
+..................................................
+Current Time: 244
+Next process on the CPU: P1
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P1	3
+P6	15
+P5	17
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	23
+P7	19
+P8	64
+P2	76
+..................................................
+Current Time: 247
+Next process on the CPU: P6
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P6	15
+P3	18
+P5	17
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	20
+P7	16
+P8	61
+P2	73
+P1	24
+..................................................
+Current Time: 262
+Next process on the CPU: P5
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P5	17
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	5
+P7	1
+P8	46
+P2	58
+P1	9
+P6	30
+..................................................
+Current Time: 279
+Next process on the CPU: P1
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P1	4
+P4	5
+P7	15
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P8	29
+P2	41
+P6	13
+P5	21
+..................................................
+Current Time: 283
+Next process on the CPU: P4
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P4	5
+P3	18
+P7	15
+..................................................
+List of processes in I/O:
+Process	Burst
+P8	25
+P2	37
+P6	9
+P5	17
+..................................................
+Completed: [P1, P1]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 288
+Next process on the CPU: P7
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P7	15
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P8	20
+P2	32
+P6	4
+P5	12
+P4	54
+..................................................
+Completed: [P1, P1]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 303
+Next process on the CPU: P5
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P5	5
+P6	8
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P8	5
+P2	17
+P4	39
+P7	21
+..................................................
+Completed: [P1, P1]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 308
+Next process on the CPU: P6
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P6	8
+P8	16
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P2	12
+P4	34
+P7	16
+P5	36
+..................................................
+Completed: [P1, P1]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 316
+Next process on the CPU: P8
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P8	16
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P2	4
+P4	26
+P7	8
+P5	28
+..................................................
+Completed: [P1, P1]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 332
+Next process on the CPU: P2
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P2	4
+P7	4
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	10
+P5	12
+P8	87
+..................................................
+Completed: [P1, P1, P6, P6]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 336
+Next process on the CPU: P7
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P7	4
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	6
+P5	8
+P8	83
+P2	41
+..................................................
+Completed: [P1, P1, P6, P6]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 340
+Next process on the CPU: P3
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P3	18
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	2
+P5	4
+P8	79
+P2	37
+P7	32
+..................................................
+Completed: [P1, P1, P6, P6]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 358
+Next process on the CPU: P4
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P4	6
+P5	16
+..................................................
+List of processes in I/O:
+Process	Burst
+P8	61
+P2	19
+P7	14
+P3	65
+..................................................
+Completed: [P1, P1, P6, P6]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 364
+Next process on the CPU: P5
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P5	16
+..................................................
+List of processes in I/O:
+Process	Burst
+P8	55
+P2	13
+P7	8
+P3	59
+P4	82
+..................................................
+Completed: [P1, P1, P6, P6]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 380
+Next process on the CPU: P7
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P7	7
+P2	9
+..................................................
+List of processes in I/O:
+Process	Burst
+P8	39
+P3	43
+P4	66
+P5	26
+..................................................
+Completed: [P1, P1, P6, P6]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 387
+Next process on the CPU: P2
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P2	9
+..................................................
+List of processes in I/O:
+Process	Burst
+P8	32
+P3	36
+P4	59
+P5	19
+P7	19
+..................................................
+Completed: [P1, P1, P6, P6]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 396
+Next process on the CPU: [idle]
+..................................................
+List of processes in the ready queue:
+Process	Burst
+[empty]
+..................................................
+List of processes in I/O:
+Process	Burst
+P8	23
+P3	27
+P4	50
+P5	10
+P7	10
+P2	31
+..................................................
+Completed: [P1, P1, P6, P6]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 406
+Next process on the CPU: P5
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P5	7
+P7	16
+..................................................
+List of processes in I/O:
+Process	Burst
+P8	13
+P3	17
+P4	40
+P2	21
+..................................................
+Completed: [P1, P1, P6, P6]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 413
+Next process on the CPU: P7
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P7	16
+..................................................
+List of processes in I/O:
+Process	Burst
+P8	6
+P3	10
+P4	33
+P2	14
+P5	31
+..................................................
+Completed: [P1, P1, P6, P6]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 429
+Next process on the CPU: P8
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P8	6
+P2	7
+P3	14
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	17
+P5	15
+P7	33
+..................................................
+Completed: [P1, P1, P6, P6]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 435
+Next process on the CPU: P2
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P2	7
+P3	14
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	11
+P5	9
+P7	27
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 442
+Next process on the CPU: P3
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P3	14
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	4
+P5	2
+P7	20
+P2	43
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 456
+Next process on the CPU: P4
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P4	5
+P5	13
+..................................................
+List of processes in I/O:
+Process	Burst
+P7	6
+P2	29
+P3	21
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 461
+Next process on the CPU: P5
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P5	13
+..................................................
+List of processes in I/O:
+Process	Burst
+P7	1
+P2	24
+P3	16
+P4	77
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 474
+Next process on the CPU: P7
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P7	10
+..................................................
+List of processes in I/O:
+Process	Burst
+P2	11
+P3	3
+P4	64
+P5	28
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 484
+Next process on the CPU: P3
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P3	4
+..................................................
+List of processes in I/O:
+Process	Burst
+P2	1
+P4	54
+P5	18
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8, P7, P7]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 488
+Next process on the CPU: P2
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P2	8
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	50
+P5	14
+P3	61
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8, P7, P7]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 496
+Next process on the CPU: [idle]
+..................................................
+List of processes in the ready queue:
+Process	Burst
+[empty]
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	42
+P5	6
+P3	53
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8, P7, P7, P2, P2]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 502
+Next process on the CPU: P5
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P5	11
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	36
+P3	47
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8, P7, P7, P2, P2]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 513
+Next process on the CPU: [idle]
+..................................................
+List of processes in the ready queue:
+Process	Burst
+[empty]
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	25
+P3	36
+P5	21
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8, P7, P7, P2, P2]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 534
+Next process on the CPU: P5
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P5	6
+..................................................
+List of processes in I/O:
+Process	Burst
+P4	4
+P3	15
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8, P7, P7, P2, P2]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 540
+Next process on the CPU: P4
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P4	3
+..................................................
+List of processes in I/O:
+Process	Burst
+P3	9
+P5	13
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8, P7, P7, P2, P2]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 543
+Next process on the CPU: [idle]
+..................................................
+List of processes in the ready queue:
+Process	Burst
+[empty]
+..................................................
+List of processes in I/O:
+Process	Burst
+P3	6
+P5	10
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8, P7, P7, P2, P2, P4, P4]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 549
+Next process on the CPU: P3
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P3	15
+..................................................
+List of processes in I/O:
+Process	Burst
+P5	4
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8, P7, P7, P2, P2, P4, P4]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 564
+Next process on the CPU: P5
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P5	3
+..................................................
+List of processes in I/O:
+Process	Burst
+P3	18
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8, P7, P7, P2, P2, P4, P4]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 567
+Next process on the CPU: [idle]
+..................................................
+List of processes in the ready queue:
+Process	Burst
+[empty]
+..................................................
+List of processes in I/O:
+Process	Burst
+P3	15
+P5	11
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8, P7, P7, P2, P2, P4, P4]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 578
+Next process on the CPU: P5
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P5	4
+..................................................
+List of processes in I/O:
+Process	Burst
+P3	4
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8, P7, P7, P2, P2, P4, P4]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 582
+Next process on the CPU: P3
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P3	14
+..................................................
+List of processes in I/O:
+Process	Burst
+[empty]
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8, P7, P7, P2, P2, P4, P4, P5, P5]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 596
+Next process on the CPU: [idle]
+..................................................
+List of processes in the ready queue:
+Process	Burst
+[empty]
+..................................................
+List of processes in I/O:
+Process	Burst
+P3	26
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8, P7, P7, P2, P2, P4, P4, P5, P5]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 622
+Next process on the CPU: P3
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P3	5
+..................................................
+List of processes in I/O:
+Process	Burst
+[empty]
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8, P7, P7, P2, P2, P4, P4, P5, P5]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 627
+Next process on the CPU: [idle]
+..................................................
+List of processes in the ready queue:
+Process	Burst
+[empty]
+..................................................
+List of processes in I/O:
+Process	Burst
+P3	31
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8, P7, P7, P2, P2, P4, P4, P5, P5]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 658
+Next process on the CPU: P3
+..................................................
+List of processes in the ready queue:
+Process	Burst
+P3	6
+..................................................
+List of processes in I/O:
+Process	Burst
+[empty]
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8, P7, P7, P2, P2, P4, P4, P5, P5]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Current Time: 664
+Next process on the CPU: [idle]
+..................................................
+List of processes in the ready queue:
+Process	Burst
+[empty]
+..................................................
+List of processes in I/O:
+Process	Burst
+[empty]
+..................................................
+Completed: [P1, P1, P6, P6, P8, P8, P7, P7, P2, P2, P4, P4, P5, P5, P3, P3]
+::::::::::::::::::::::::::::::::::::::::::::::::::
+Finished
+Total Time:	664
+CPU Utilization:	83.2831%
+Waiting Times 		P1	P2	P3	P4	P5	P6	P7	P8	
+					58	69	272	59	273	101	156	126	
+Average Wait: 		139.25
+Turnaround Times 	P1	P2	P3	P4	P5	P6	P7	P8	
+					283	496	664	543	582	316	484	435	
+Average Turnaround: 475.375
+Response Times 		P1	P2	P3	P4	P5	P6	P7	P8	
+					11	3	16	0	109	24	47	7	
+Average Response: 	27.125

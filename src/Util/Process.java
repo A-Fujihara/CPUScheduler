@@ -25,7 +25,9 @@ public class Process {
         this.processIndex = processID - 1;
         process = new ArrayDeque<>();
 
-        for (int i = 0; i < burstTime.size(); i++) {
+        for (int i = 0; i < burstTime.size(); i++) {//NOTE This assigns each process module(integer of a single index) a boolean iomodule flag. T(is IO) or F(not IO)
+
+
             ProcessModule burstModule;
             if (i % 2 == 0) {
                 burstModule = new ProcessModule(burstTime.get(i), processID, processIndex, false);

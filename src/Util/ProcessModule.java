@@ -4,7 +4,7 @@ package Util;
  * Represents a module within a process.
  * Modules can have different characteristics such as burst time and I/O operations.
  */
-public class ProcessModule {
+public class ProcessModule {//implements Comparable {
     private Integer burstTime;
     private final boolean ioModule;
     private final int processID;
@@ -67,4 +67,16 @@ public class ProcessModule {
         return ioTime;
     }
 
+//    public int getCurrentCpuBurst() {
+//        // Assuming bursts are stored in a sequence within ProcessModule
+//        if (ioModule() == false) {
+//            return getBurstTime();
+//        } else {
+//            return 0; // No CPU burst available (e.g., I/O burst or end of sequence)
+//        }
+//    }
+//    @Override
+//    public int compareTo(Object o) {
+//        return 0;
+//    }
 }
