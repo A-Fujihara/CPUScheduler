@@ -13,6 +13,7 @@ public class Process {
     private final int processID;
     private final int processIndex;
     private final Deque<ProcessModule> process;
+    private int ioTime;
 
     /**
      * Constructs a new process with the given process ID and burst time for each module.
@@ -63,4 +64,7 @@ public class Process {
         return Objects.requireNonNull(process.peek()).getBurstTime();
     }
 
+    public void decreaseIoTime(int burst) {
+        this.ioTime = this.ioTime - burst;
+    }
 }
