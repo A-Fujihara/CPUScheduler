@@ -138,7 +138,7 @@ public class MLFQ implements Algorithm {
                                     }
                                 }
 
-                                if (burstTime > 0) { //TODO look into notZero
+                                if (burstTime > 0) { 
 
                                     System.out.println("Current queue index + 1: " + (i + 1));
                                     System.out.println("queues size: " + queues.size());
