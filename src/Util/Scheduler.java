@@ -50,4 +50,10 @@ public class Scheduler {
         roundRobin.algorithm();
     }
 
+    public void MLFeedbackQ(int quantum1, int quantum2) {
+        Algorithm mlfq = new MLQ(copyProcesses(), quantum1, quantum2, printCurrenTime, printCurrentProcess,printReadyQueue,
+                printIoProcess,printCompleted);
+        mlfq.algorithm();
+    }
+
 }

@@ -247,6 +247,7 @@ public class FCFS implements Algorithm {
             output.append(String.format("%.4f", (currentTime - idleTime) * 100 / currentTime)).append("%\n");
             System.out.println(output);
         }
+        System.out.println(output);
         return output.toString();
     }
 

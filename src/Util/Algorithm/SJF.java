@@ -49,24 +49,19 @@ public class SJF implements Algorithm {
             System.out.println("No processes to schedule.");
             return;
         }
-        System.out.println("Starting SJF algorithm execution...");
         try (BufferedWriter writer = new BufferedWriter(new FileWriter("src/output/SJF.txt"))) {
             while (!this.processes.isEmpty()) { // || !this.readyQ.isEmpty() || !this.ioQ.isEmpty()
-                System.out.println("Inside main loop. Processes: " + processes.size() +
-                        ", ReadyQ: " + readyQ.size() + ", IoQ: " + ioQ.size());
+
                 addProcessToQueue();
                 checkEmptyProcess();
 
                 if (readyQ.isEmpty()) {
-                    System.out.println("ReadyQ is empty. Printing process.");
                     writer.write(printProcess());
                 }
                 removeProcessFromIoQ();
 
-                for (int i = 0; i < readyQ.size(); i++) {
+                while (!readyQ.isEmpty()) { //While used to prevent concurrent modification error
                     ProcessModule current = readyQ.peek();
-                    System.out.println("Inside burst loop. Processes: " + processes.size() +
-                            ", ReadyQ: " + readyQ.size() + ", IoQ: " + ioQ.size());
                     writer.write(printProcess());
                     checkEmptyProcess();
 
@@ -82,8 +77,7 @@ public class SJF implements Algorithm {
                         addProcessToQueue();
                     }
                 }
-                System.out.println("After burst loop iteration. Processes: " + processes.size() +
-                        ", ReadyQ: " + readyQ.size() + ", IoQ: " + ioQ.size());
+
             }
             writer.write(printCompleted());
             writer.write(getStatistic());
@@ -213,6 +207,7 @@ public class SJF implements Algorithm {
                 output.append("::::::::::::::::::::::::::::::::::::::::::::::::::\n");
             }
         }
+        System.out.println(output);
         return output.toString();
     }
 
@@ -227,6 +222,7 @@ public class SJF implements Algorithm {
             output.append("CPU Utilization:\t");
             output.append(String.format("%.4f", (currentTime - idleTime) * 100 / currentTime)).append("%\n");
         }
+        System.out.println(output);
         return output.toString();
     }
 
@@ -281,6 +277,7 @@ public class SJF implements Algorithm {
         output.append("Average Response: \t").append(respond / totalProcess);
         output.append("\n");
 
+        System.out.println(output);
         return output.toString();
     }
 }
