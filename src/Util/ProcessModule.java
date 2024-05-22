@@ -67,16 +67,7 @@ public class ProcessModule {//implements Comparable {
         return ioTime;
     }
 
-//    public int getCurrentCpuBurst() {
-//        // Assuming bursts are stored in a sequence within ProcessModule
-//        if (ioModule() == false) {
-//            return getBurstTime();
-//        } else {
-//            return 0; // No CPU burst available (e.g., I/O burst or end of sequence)
-//        }
-//    }
-//    @Override
-//    public int compareTo(Object o) {
-//        return 0;
-//    }
+    public void setBurstTime(int remainingBurstTime) {
+        this.burstTime = remainingBurstTime;
+    }
 }

@@ -8,6 +8,7 @@ public class Main {
         Scheduler schedule = new Scheduler(true,true,true,true,true);
 //        schedule.FCFS();
 //        schedule.RR(5);
+//        schedule.MLQ(5, 10);
         schedule.SJF();
 
     }
