@@ -1,6 +1,7 @@
 package Util.Algorithm;
 
 
+import Util.Process;
 import Util.ProcessModule;
 
 import java.util.Queue;
@@ -10,8 +11,8 @@ import java.util.Queue;
  * Different algorithms implement various strategies for process scheduling.
  */
 public interface Algorithm {
-    Queue<ProcessModule> readyQ = null;
     Queue<ProcessModule> ioQ = null;
+    Queue<Process> processes = null;
     int currentTime = 0;
     double idleTime = 0;
     boolean printCurrenTime = false;

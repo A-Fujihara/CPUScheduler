@@ -1,6 +1,5 @@
 package Util.Algorithm;
 
-import Util.Algorithm.Algorithm;
 import Util.Process;
 import Util.ProcessModule;
 import Util.Statistics;
