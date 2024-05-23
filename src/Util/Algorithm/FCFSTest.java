@@ -4,11 +4,11 @@ import Util.Process;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class FCFSTest {
     private FCFS fcfs;
@@ -29,6 +29,7 @@ class FCFSTest {
         fcfs.addProcessToQueue();
         assertFalse(fcfs.readyQ.isEmpty());
     }
+
     @Test
 
     public void testProcessScheduling() {

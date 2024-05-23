@@ -4,11 +4,11 @@ import Util.Process;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RoundRobinTest {
 
@@ -24,6 +24,7 @@ class RoundRobinTest {
 
         rr = new RoundRobin(processes, 4, true, true, true, true, true);
     }
+
     @Test
     public void testAddProcessToQueue() {
         rr.addProcessToQueue();
