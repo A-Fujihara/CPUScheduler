@@ -11,10 +11,10 @@ import java.io.IOException;
 import java.util.*;
 
 public class RoundRobin implements Algorithm {
-    private final Queue<ProcessModule> readyQ;
-    private final Queue<ProcessModule> ioQ;
+    final Queue<ProcessModule> readyQ;
+    final Queue<ProcessModule> ioQ;
     private final Queue<Process> processes;
-    private final ArrayList<String> completedProcesses;
+    final ArrayList<String> completedProcesses;
     private final List<Statistics> stats;
     private int currentTime;
     private final int quantum;

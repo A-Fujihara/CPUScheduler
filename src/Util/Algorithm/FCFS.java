@@ -16,10 +16,10 @@ import java.util.Objects;
 import java.util.Queue;
 
 public class FCFS implements Algorithm {
-    private final Queue<ProcessModule> readyQ;
+    final Queue<ProcessModule> readyQ;
     private final Queue<ProcessModule> ioQ;
     private final Queue<Process> processes;
-    private final ArrayList<String> completedProcesses;
+    final ArrayList<String> completedProcesses;
     private final List<Statistics> stats;
     private int currentTime;
     private double idleTime;
@@ -225,7 +225,7 @@ public class FCFS implements Algorithm {
                     output.append("\t\t").append(current.getIoTime()).append("\n");
                 }
             }
-            output.append("..................................................\n");
+            output.append(":::::::::::::::::::::::::::::::::::::::::::::::::\n");
         }
         if (printCompleted == true) {
             if (!completedProcesses.isEmpty()) {
