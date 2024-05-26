@@ -11,6 +11,7 @@ public class ProcessModule {//implements Comparable {
     private final int processIndex;
     private int initiatedTime;
     private int ioTime;
+    private int priority;
 
     /**
      * Constructs a new process module with the given burst time, process ID, process index, and I/O module indicator.
@@ -27,11 +28,23 @@ public class ProcessModule {//implements Comparable {
         this.processIndex = processIndex;
         this.ioTime = burst;
     }
+    public ProcessModule(Integer burst, Integer processID,int processIndex, boolean ioModule, int priority) {
+        this.burstTime = burst;
+        this.ioModule = ioModule;
+        this.processID = processID;
+        this.processIndex = processIndex;
+        this.ioTime = burst;
+        this.priority = priority;
+    }
     public Integer getBurstTime() {
         return burstTime;
     }
     public boolean ioModule() {
         return ioModule;
+    }
+    public int getPriority() {
+
+        return priority;
     }
     public Integer getProcessID() {
         return processID;
