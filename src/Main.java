@@ -13,6 +13,7 @@ public class Main {
 //        schedule.RR(5);
 //        schedule.MLQ(5, 10);
 //        schedule.SJF();
+        schedule.PrioritySheduling();
 
         int numQueue = 3;
         int fcfsTQ = Integer.MAX_VALUE;
