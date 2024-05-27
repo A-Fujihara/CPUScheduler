@@ -285,7 +285,7 @@ public class RoundRobin implements Algorithm {
                     output.append("\t\t").append(current.getIoTime()).append("\n");
                 }
             }
-            output.append("..................................................\n");
+            output.append(":::::::::::::::::::::::::::::::::::::::::::::::::\n");
         }
         if (printCompleted == true) {
             if (!completedProcesses.isEmpty()) {
