@@ -294,11 +294,11 @@ public class MLQ implements Algorithm {
 
     @Override
     public boolean isInReadyQ(int processID) {
-        for (ProcessModule current : readyQ) {
-            if (current.getProcessID() == processID) {
-                return true;
-            }
-        }
+//        for (ProcessModule current : readyQ) {
+//            if (current.getProcessID() == processID) {
+//                return true;
+//            }
+//        }
         return false;    }
 
 
