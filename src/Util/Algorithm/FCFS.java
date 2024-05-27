@@ -1,3 +1,6 @@
+/**
+ * By Ratanachat Saelee
+ */
 package Util.Algorithm;
 
 import Util.Process;
@@ -7,14 +10,13 @@ import Util.Statistics;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Objects;
-import java.util.Queue;
+import java.util.*;
 
+/**
+ * Represents the First-Come, First-Served (FCFS) scheduling algorithm for a list of processes.
+ * This algorithm schedules processes based on their arrival time, where the process that arrives first is executed first.
+ * FCFS is a non-preemptive scheduling algorithm.
+ */
 public class FCFS implements Algorithm {
     final Queue<ProcessModule> readyQ;
     private final Queue<ProcessModule> ioQ;
@@ -29,6 +31,16 @@ public class FCFS implements Algorithm {
     private final boolean printIoProcess;
     private final boolean printCompleted;
 
+    /**
+     * Constructs an FCFS scheduler with the given list of processes and printing options.
+     *
+     * @param processes             The list of processes to schedule.
+     * @param currentExecutionTime  Flag to indicate whether to print the current execution time.
+     * @param runningProcess        Flag to indicate whether to print the currently running process.
+     * @param readQueue             Flag to indicate whether to print the processes in the ready queue.
+     * @param ioProcess             Flag to indicate whether to print the processes in the I/O queue.
+     * @param completed             Flag to indicate whether to print the list of completed processes.
+     */
     public FCFS(List<Process> processes, boolean currentExecutionTime, boolean runningProcess,
                 boolean readQueue, boolean ioProcess, boolean completed) {
         this.readyQ = new ArrayDeque<>();
@@ -50,12 +62,16 @@ public class FCFS implements Algorithm {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public void algorithm() {
         if (processes.isEmpty()) {
             System.out.println("No processes to schedule.");
             return;
         }
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter("src/output/FCFS.txt"))){
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("src/output/FCFS.txt"))) {
             while (!this.processes.isEmpty()) {
 
                 addProcessToQueue();
@@ -87,6 +103,10 @@ public class FCFS implements Algorithm {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public void addProcessToQueue() {
         for (Process process : processes) {
             if (!process.isEmptyProcessModule()) {
@@ -104,6 +124,10 @@ public class FCFS implements Algorithm {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public void processIoQ(int burst) {
         if (!ioQ.isEmpty()) {
             for (ProcessModule io : ioQ) {
@@ -112,6 +136,10 @@ public class FCFS implements Algorithm {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public void removeProcessFromIoQ() {
         if (!ioQ.isEmpty()) {
             Iterator<ProcessModule> ioIterator = ioQ.iterator();
@@ -132,6 +160,10 @@ public class FCFS implements Algorithm {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public void checkEmptyProcess() {
         Iterator<Process> iterator = processes.iterator();
         while (iterator.hasNext()) {
@@ -148,6 +180,10 @@ public class FCFS implements Algorithm {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public int idleTime() {
         int idle = Objects.requireNonNull(ioQ.peek()).getIoCompletionTime();
         if (readyQ.isEmpty()) {
@@ -160,6 +196,10 @@ public class FCFS implements Algorithm {
         return idle;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public boolean isInIoQueue(int processID) {
         if (ioQ.isEmpty()) {
             return false;
@@ -172,6 +212,10 @@ public class FCFS implements Algorithm {
         return false;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public boolean isInReadyQ(int processID) {
         for (ProcessModule current : readyQ) {
             if (current.getProcessID() == processID) {
@@ -181,6 +225,10 @@ public class FCFS implements Algorithm {
         return false;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public String printProcess() {
         StringBuilder output = new StringBuilder();
         Queue<ProcessModule> print = new ArrayDeque<>(readyQ);
@@ -237,6 +285,10 @@ public class FCFS implements Algorithm {
         return output.toString();
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public String printCompleted() {
         StringBuilder output = new StringBuilder();
         if (printCompleted == true) {
@@ -250,6 +302,10 @@ public class FCFS implements Algorithm {
         return output.toString();
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public String getStatistic() {
 
         double wait = 0;
