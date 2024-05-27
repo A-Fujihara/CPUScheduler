@@ -16,8 +16,8 @@ public interface Algorithm {
     int currentTime = 0;
     double idleTime = 0;
     boolean printCurrenTime = false;
-    boolean printCurrentProcess= false;
-    boolean printReadyQueue= false;
+    boolean printCurrentProcess = false;
+    boolean printReadyQueue = false;
     boolean printIoProcess = false;
     boolean printCompleted = false;
 
@@ -76,10 +76,25 @@ public interface Algorithm {
      */
     boolean isInReadyQ(int processID);
 
+    /**
+     * Generates a formatted string representing the current state of the CPU and queues.
+     *
+     * @return A formatted string representing the current state of the CPU and queues.
+     */
     String printProcess();
 
+    /**
+     * Generates a formatted string representing the completion of the algorithm and statistics.
+     *
+     * @return A formatted string representing the completion of the algorithm and statistics.
+     */
     String printCompleted();
 
+    /**
+     * Generates statistics including waiting time, turnaround time, and response time for the executed processes.
+     *
+     * @return A formatted string representing the statistics for the executed processes.
+     */
     String getStatistic();
 
 }

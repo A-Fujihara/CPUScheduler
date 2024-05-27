@@ -1,3 +1,6 @@
+/**
+ * By Ratanachat Saelee
+ */
 package Util.Algorithm;
 
 
@@ -10,6 +13,10 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.*;
 
+/**
+ * Implements the Round Robin scheduling algorithm.
+ * This algorithm assigns a fixed time quantum to each process in the ready queue and cycles through them.
+ */
 public class RoundRobin implements Algorithm {
     final Queue<ProcessModule> readyQ;
     final Queue<ProcessModule> ioQ;
@@ -25,6 +32,17 @@ public class RoundRobin implements Algorithm {
     private final boolean printIoProcess;
     private final boolean printCompleted;
 
+    /**
+     * Constructs a RoundRobin scheduler with the specified parameters.
+     *
+     * @param processes          The list of processes to schedule.
+     * @param quantum            The time quantum for the Round Robin scheduling.
+     * @param currentExecutionTime  Flag to print current execution time.
+     * @param runningProcess        Flag to print the current running process.
+     * @param readQueue             Flag to print the ready queue.
+     * @param ioProcess             Flag to print the I/O processes.
+     * @param completed             Flag to print completed processes.
+     */
     public RoundRobin(List<Process> processes, int quantum, boolean currentExecutionTime, boolean runningProcess,
                       boolean readQueue, boolean ioProcess, boolean completed) {
         this.readyQ = new ArrayDeque<>();
@@ -47,6 +65,9 @@ public class RoundRobin implements Algorithm {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void algorithm() {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter("src/output/RoundRobin.txt"))) {
@@ -92,6 +113,9 @@ public class RoundRobin implements Algorithm {
 
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void addProcessToQueue() {
         for (Process process : processes) {
@@ -110,6 +134,9 @@ public class RoundRobin implements Algorithm {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void processIoQ(int burst) {
         if (!ioQ.isEmpty()) {
@@ -119,6 +146,9 @@ public class RoundRobin implements Algorithm {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void removeProcessFromIoQ() {
         if (!ioQ.isEmpty()) {
@@ -141,6 +171,9 @@ public class RoundRobin implements Algorithm {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void checkEmptyProcess() {
         Iterator<Process> iterator = processes.iterator();
@@ -158,6 +191,9 @@ public class RoundRobin implements Algorithm {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public int idleTime() {
         int idle = Objects.requireNonNull(ioQ.peek()).getIoCompletionTime();
@@ -171,6 +207,9 @@ public class RoundRobin implements Algorithm {
         return idle;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean isInIoQueue(int processID) {
         if (ioQ.isEmpty()) {
@@ -185,6 +224,10 @@ public class RoundRobin implements Algorithm {
     }
 
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public boolean isInReadyQ(int processID) {
         for (ProcessModule current : readyQ) {
             if (current.getProcessID() == processID) {
@@ -194,6 +237,10 @@ public class RoundRobin implements Algorithm {
         return false;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public String printProcess() {
         StringBuilder output = new StringBuilder();
         Queue<ProcessModule> print = new ArrayDeque<>(readyQ);
@@ -238,7 +285,7 @@ public class RoundRobin implements Algorithm {
                     output.append("\t\t").append(current.getIoTime()).append("\n");
                 }
             }
-            output.append("..................................................\n");
+            output.append(":::::::::::::::::::::::::::::::::::::::::::::::::\n");
         }
         if (printCompleted == true) {
             if (!completedProcesses.isEmpty()) {
@@ -250,6 +297,10 @@ public class RoundRobin implements Algorithm {
         return output.toString();
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public String printCompleted() {
         StringBuilder output = new StringBuilder();
         if (printCompleted == true) {
@@ -262,6 +313,10 @@ public class RoundRobin implements Algorithm {
         return output.toString();
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public String getStatistic() {
 
         double wait = 0;

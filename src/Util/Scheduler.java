@@ -7,8 +7,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * The Scheduler class is responsible for initializing and executing different scheduling algorithms
+ * for a set of processes.
+ */
 public class Scheduler {
-//    private final List<Uilt.Process> processes;
+    //    private final List<Uilt.Process> processes;
     boolean printCurrenTime;
     boolean printCurrentProcess;
     boolean printReadyQueue;
@@ -17,6 +21,15 @@ public class Scheduler {
     int priority;
 
 
+    /**
+     * Constructs a Scheduler with the given settings for printing details during the execution.
+     *
+     * @param printCurrenTime     Whether to print the current execution time.
+     * @param printCurrentProcess Whether to print the currently running process.
+     * @param printReadyQueue     Whether to print the contents of the ready queue.
+     * @param printIoProcess      Whether to print the processes currently in I/O.
+     * @param printCompleted      Whether to print the completed processes.
+     */
     public Scheduler(boolean printCurrenTime, boolean printCurrentProcess, boolean printReadyQueue, boolean printIoProcess, boolean printCompleted) {
         this.printCurrenTime = printCurrenTime;
         this.printCurrentProcess = printCurrentProcess;
@@ -24,6 +37,12 @@ public class Scheduler {
         this.printIoProcess = printIoProcess;
         this.printCompleted = printCompleted;
     }
+
+    /**
+     * Creates and returns a copy of the predefined list of processes.
+     *
+     * @return a list of processes
+     */
     public List<Process> copyProcesses() {
         List<Process> processes = new ArrayList<>();
         processes.add(new Process(1, Arrays.asList(5, 27, 3, 31, 5, 43, 4, 18, 6, 22, 4, 26, 3, 24, 4)));
@@ -49,29 +68,38 @@ public class Scheduler {
         return priorityProcesses;
     }
 
+    /**
+     * Executes the First-Come, First-Served (FCFS) scheduling algorithm.
+     */
     public void FCFS() {
-        Algorithm fcfs = new FCFS(copyProcesses(),printCurrenTime,printCurrentProcess,printReadyQueue,printIoProcess,printCompleted);
+        Algorithm fcfs = new FCFS(copyProcesses(), printCurrenTime, printCurrentProcess, printReadyQueue, printIoProcess, printCompleted);
         fcfs.algorithm();
     }
+
     public void SJF() {
-        Algorithm sjf = new SJF(copyProcesses(),printCurrenTime,printCurrentProcess,printReadyQueue,printIoProcess,printCompleted);
+        Algorithm sjf = new SJF(copyProcesses(), printCurrenTime, printCurrentProcess, printReadyQueue, printIoProcess, printCompleted);
         sjf.algorithm();
     }
 
+    /**
+     * Executes the Round Robin (RR) scheduling algorithm with the given time quantum.
+     *
+     * @param quantum the time quantum for the Round Robin scheduling
+     */
     public void RR(int quantum) {
-        Algorithm roundRobin = new RoundRobin(copyProcesses(), quantum,printCurrenTime,printCurrentProcess,printReadyQueue,printIoProcess,printCompleted);
+        Algorithm roundRobin = new RoundRobin(copyProcesses(), quantum, printCurrenTime, printCurrentProcess, printReadyQueue, printIoProcess, printCompleted);
         roundRobin.algorithm();
     }
 
     public void MLQ(int quantum1, int quantum2) {
-        Algorithm mlq = new MLQ(copyProcesses(), quantum1, quantum2, printCurrenTime, printCurrentProcess,printReadyQueue,
-                printIoProcess,printCompleted);
+        Algorithm mlq = new MLQ(copyProcesses(), quantum1, quantum2, printCurrenTime, printCurrentProcess, printReadyQueue,
+                printIoProcess, printCompleted);
         mlq.algorithm();
     }
 
     public void MLFQ(int numQueue, ArrayList<Integer> queueTimeQuantum) {
-        Algorithm mlfq = new MLFQ(numQueue,queueTimeQuantum, copyProcesses(), printCurrenTime, printCurrentProcess,printReadyQueue,
-                printIoProcess,printCompleted);
+        Algorithm mlfq = new MLFQ(numQueue, queueTimeQuantum, copyProcesses(), printCurrenTime, printCurrentProcess, printReadyQueue,
+                printIoProcess, printCompleted);
         mlfq.algorithm();
     }
     public void PrioritySheduling() {
