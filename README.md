@@ -10,7 +10,7 @@ The Round Robin (RR) scheduling algorithm is designed to improve fairness and re
 
 ## UML
 
-![Blank diagram](https://github.com/Saelra/CPU_SchedulerProj/assets/146144408/892413e7-2887-43cd-b6a8-9db6e602f3d3)
+![Blank diagram (1)](https://github.com/MarkBuster/CPU_SchedulerProj/assets/146144408/ef7adb8b-fb8d-4131-b1b4-3e5d4d2be0bb)
 
 ## Table
 
