@@ -3,7 +3,10 @@ package Util.Algorithm;
 
 import Util.Process;
 import Util.ProcessModule;
+import Util.Statistics;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Queue;
 
 /**
@@ -13,6 +16,8 @@ import java.util.Queue;
 public interface Algorithm {
     Queue<ProcessModule> ioQ = null;
     Queue<Process> processes = null;
+    ArrayList<String> completedProcesses = null;
+    List<Statistics> stats = null;
     int currentTime = 0;
     double idleTime = 0;
     boolean printCurrenTime = false;
