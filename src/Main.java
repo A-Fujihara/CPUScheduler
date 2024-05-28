@@ -18,7 +18,7 @@ public class Main {
         int numQueue = 3;
         int fcfsTQ = Integer.MAX_VALUE;
         ArrayList<Integer> queueTimeQuantum = new ArrayList<>(Arrays.asList(5,10,fcfsTQ));
-        schedule.MLFQ(numQueue, queueTimeQuantum);
+//        schedule.MLFQ(numQueue, queueTimeQuantum);
 
     }
 }

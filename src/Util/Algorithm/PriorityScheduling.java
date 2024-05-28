@@ -17,22 +17,31 @@ public class PriorityScheduling implements Algorithm{
     final ArrayList<String> completedProcesses;
     double idleTime = 0;
     int priority;
-    private final PriorityQueue<PriorityProcess> processes;
+    private final PriorityQueue<PriorityProcess> priorityProcesses;
     private final Queue<ProcessModule> ioQ;
+    private final boolean printCurrenTime;
+    private final boolean printCurrentProcess;
+    private final boolean printReadyQueue;
+    private final boolean printIoProcess;
+    private final boolean printCompleted;
 
-
-    public PriorityScheduling(List<PriorityProcess> processes, boolean currentExecutionTime, boolean runningProcess,
+    public PriorityScheduling(List<PriorityProcess> priorityProcesses, boolean currentExecutionTime, boolean runningProcess,
                               boolean readQueue, boolean ioProcess, boolean completed) {
         this.stats = new ArrayList<>();
         this.readyQ = new PriorityQueue<>((p1, p2) -> Integer.compare(p2.getPriority(), p1.getPriority()));
         this.currentTime = 0;
         this.completedProcesses = new ArrayList<>();
         this.priority = priority;
-        this.processes = new PriorityQueue<>(processes);
+        this.priorityProcesses = new PriorityQueue<>(priorityProcesses);
         this.ioQ = new ArrayDeque<>();
+        this.printCurrenTime = currentExecutionTime;
+        this.printCurrentProcess = runningProcess;
+        this.printReadyQueue = readQueue;
+        this.printIoProcess = ioProcess;
+        this.printCompleted = completed;
 
-        for (PriorityProcess process : processes) {
-            this.processes.add(process);
+        for (PriorityProcess process : priorityProcesses) {
+//            this.processes.add(process);
             this.stats.add(new Statistics(process.getProcessID()));
         }
     }
@@ -43,12 +52,12 @@ public class PriorityScheduling implements Algorithm{
      */
     @Override
     public void algorithm() {
-        if (processes.isEmpty()) {
+        if (priorityProcesses.isEmpty()) {
             System.out.println("No processes to schedule.");
             return;
         }
         try (BufferedWriter writer = new BufferedWriter(new FileWriter("src/output/SJF.txt"))) {
-            while (!this.processes.isEmpty()) { // || !this.readyQ.isEmpty() || !this.ioQ.isEmpty()
+            while (!this.priorityProcesses.isEmpty()) { // || !this.readyQ.isEmpty() || !this.ioQ.isEmpty()
 
                 addProcessToQueue();
                 checkEmptyProcess();
@@ -91,7 +100,7 @@ public class PriorityScheduling implements Algorithm{
      */
     @Override
     public void addProcessToQueue() {
-        for (Process process : processes) {
+        for (Process process : priorityProcesses) {
             if (!process.isEmptyProcessModule()) {
                 if (!isInIoQueue(process.getProcessID()) && !process.isIoModule()) {
                     ProcessModule current = process.addModule();
@@ -154,7 +163,7 @@ public class PriorityScheduling implements Algorithm{
      */
     @Override
     public void checkEmptyProcess() {
-        Iterator<PriorityProcess> iterator = processes.iterator();
+        Iterator<PriorityProcess> iterator = priorityProcesses.iterator();
         while (iterator.hasNext()) {
             Process current = iterator.next();
             List<Integer> processInReadyQ = new ArrayList<>();

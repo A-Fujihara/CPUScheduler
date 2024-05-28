@@ -1,0 +1,12 @@
+Finished
+Total Time:	65
+CPU Utilization:	100.0000%
+Waiting Times 		P1	P2	P3	P4	P5	P6	P7	P8	
+					5	9	39	17	65	55	64	36	
+Average Wait: 		36.25
+Turnaround Times 	P1	P2	P3	P4	P5	P6	P7	P8	
+					5	9	39	17	65	55	64	36	
+Average Turnaround: 36.25
+Response Times 		P1	P2	P3	P4	P5	P6	P7	P8	
+					0	5	9	14	17	22	27	32	
+Average Response: 	15.75
