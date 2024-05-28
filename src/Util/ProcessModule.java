@@ -11,6 +11,7 @@ public class ProcessModule {//implements Comparable {
     private final int processIndex;
     private int initiatedTime;
     private int ioTime;
+    private int priority;
 
     /**
      * Constructs a new process module with the given burst time, process ID, process index, and I/O module indicator.
@@ -29,6 +30,23 @@ public class ProcessModule {//implements Comparable {
     }
 
     /**
+     *Overloaded Constructor to accomodate Priority Scheduling
+     * @param burst        The burst time of this module.
+     * @param processID    The ID of the process to which this module belongs.
+     * @param processIndex The index of this process in the system.
+     * @param ioModule     Indicates whether this module involves I/O operations.
+     * @param priority     This determines the fixed priority of each queue.
+     */
+     public ProcessModule(Integer burst, Integer processID, int processIndex, boolean ioModule, int priority) {
+            this.burstTime = burst;
+            this.ioModule = ioModule;
+            this.processID = processID;
+            this.processIndex = processIndex;
+            this.ioTime = burst;
+            this.priority = priority;
+     }
+
+    /**
      * Returns the burst time for this module.
      *
      * @return the burst time
@@ -45,6 +63,13 @@ public class ProcessModule {//implements Comparable {
     public boolean ioModule() {
         return ioModule;
     }
+
+    /**
+     * Returns the priority of the process module.
+     *
+     * @return the priority of the process module.
+     */
+    public int getPriority() {return priority;}
 
     /**
      * Returns the unique identifier for the process to which this module belongs.
