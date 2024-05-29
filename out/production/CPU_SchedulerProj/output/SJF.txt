@@ -52,7 +52,7 @@ List of processes in I/O:
 Process	Burst
 P2		3
 ..................................................
-Completed: [P1, P1]
+Completed: [P1]
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 Current Time: 21
 Next process on the CPU: [idle]
@@ -65,7 +65,7 @@ List of processes in I/O:
 Process	Burst
 P2		2
 ..................................................
-Completed: [P1, P1, P3, P3]
+Completed: [P1, P3]
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 Current Time: 23
 Next process on the CPU: P2
@@ -77,7 +77,7 @@ List of processes in I/O:
 Process	Burst
 	[empty]
 ..................................................
-Completed: [P1, P1, P3, P3]
+Completed: [P1, P3]
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 Current Time: 28
 Next process on the CPU: [idle]
@@ -90,7 +90,7 @@ List of processes in I/O:
 Process	Burst
 	[empty]
 ..................................................
-Completed: [P1, P1, P3, P3, P2, P2]
+Completed: [P1, P3, P2]
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 Finished
 Total Time:	28
