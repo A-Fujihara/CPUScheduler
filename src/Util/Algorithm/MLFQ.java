@@ -31,11 +31,11 @@ public class MLFQ implements Algorithm {
     private final boolean printIoProcess;
     private final boolean printCompleted;
     private final List<Statistics> stats;
-    private final ArrayList<String> completedProcesses;
+    final ArrayList<String> completedProcesses;
     private final Queue<Process> processes;
     private int currentTime;
     private double idleTime;
-    private final Queue<ProcessModule> readyQ;
+    final Queue<ProcessModule> readyQ;
     private final int quantum = Integer.MIN_VALUE;
 
 
@@ -138,7 +138,7 @@ public class MLFQ implements Algorithm {
                                     }
                                 }
 
-                                if (burstTime > 0) { 
+                                if (burstTime > 0) {
 
                                     System.out.println("Current queue index + 1: " + (i + 1));
                                     System.out.println("queues size: " + queues.size());
