@@ -44,6 +44,7 @@ public class PriorityScheduling implements Algorithm{
 //            this.processes.add(process);
             this.stats.add(new Statistics(process.getProcessID()));
         }
+
     }
 
     /**

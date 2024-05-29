@@ -10,10 +10,10 @@ import java.io.IOException;
 import java.util.*;
 
 public class SJF implements Algorithm {
-    private final PriorityQueue<ProcessModule> readyQ; // Lynch pin that enables a SJF approach.
+    final PriorityQueue<ProcessModule> readyQ; // Lynch pin that enables a SJF approach.
     private final Queue<ProcessModule> ioQ;
     private final Queue<Process> processes;
-    private final ArrayList<String> completedProcesses;
+    final ArrayList<String> completedProcesses;
     private final List<Statistics> stats;
     private int currentTime;
     private double idleTime;
@@ -281,4 +281,3 @@ public class SJF implements Algorithm {
         return output.toString();
     }
 }
-
